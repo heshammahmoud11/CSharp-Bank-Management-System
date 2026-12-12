@@ -1,18 +1,27 @@
 using System;
 
 
+
 namespace BankManagementSystem
 {
     public abstract class clsScreen
     {
         private const int Width = 40;
+        private const string AppName = "Bank Management System";
+        private static string CenterTxt(string txt)
+        {
+            return txt.PadLeft((Width + txt.Length) / 2);
+        }
         protected static void DrawHeader(string title)
         {
             Console.Clear();
+
+            
             Console.WriteLine(new string('=', Width));
-            Console.WriteLine(title.PadLeft((Width + title.Length) / 2));
+            Console.WriteLine(CenterTxt(AppName));
             Console.WriteLine(new string('=', Width));
-            Console.WriteLine();
+            Console.WriteLine(CenterTxt(title));
+            Console.WriteLine(); // new line
         }
     }
 }

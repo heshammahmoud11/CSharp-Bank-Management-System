@@ -1,0 +1,109 @@
+using System;
+
+namespace BankManagementSystem
+{
+    public class clsEmployeeScreen : clsScreen
+    {
+        private readonly clsBankService _bank;
+        public clsEmployeeScreen(clsBankService bank)
+        {
+            _bank = bank;
+        }
+        private enum enEmployeeOptions
+        {
+            eListClients = 1, eAddNewClient = 2, eFindClient = 3,
+            eUpdateClient = 4, eDeleteClient = 5, eBack2MainMenu = 0
+        }
+
+        private int ReadMenuOption()
+        {
+            Console.WriteLine("\nChoose what do you want to do ? ");
+            while(true)
+            {
+                string? option = Console.ReadLine();
+
+                if(int.TryParse(option, out int result) && Enum.IsDefined(typeof(enEmployeeOptions), result))
+                {
+                    return result;
+                }
+
+                Console.WriteLine("\nInValid Number, Please Enter a valid Choice!.");
+            }
+        }
+
+
+        private void ShowListClientsScreen()
+        {
+            // Logic
+        }
+        private void ShowAddNewClientScreen()
+        {
+            // Logic
+        }
+        private void ShowFindClientScreen()
+        {
+            // Logic
+        }
+        private void ShowUpdateClientScreen()
+        {
+            // Logic
+        }
+        private void ShowDeleteClientScreen()
+        {
+            // Logic
+        }
+
+
+        private bool PerformEmployeeOption(enEmployeeOptions option)
+        {
+            switch(option)
+            {
+                case enEmployeeOptions.eListClients :
+                {
+                    ShowListClientsScreen();
+                    return true;    
+                }
+                case enEmployeeOptions.eAddNewClient :
+                {
+                    ShowAddNewClientScreen();
+                    return true;   
+                }
+                case enEmployeeOptions.eFindClient :
+                {
+                    ShowFindClientScreen();
+                    return true;
+                }
+                case enEmployeeOptions.eUpdateClient :
+                {
+                    ShowUpdateClientScreen();
+                    return true;   
+                }
+                case enEmployeeOptions.eDeleteClient :
+                {
+                    ShowDeleteClientScreen();
+                    return true;    
+                }
+                case enEmployeeOptions.eBack2MainMenu :
+                {
+                     return false;   
+                }
+            }
+
+            return true;
+        }
+
+        public void ShowEmployeeMenu()
+        {   
+            do
+            {   
+                clsScreen.DrawHeader("** Employee Menu **");
+                Console.WriteLine("[1] List All Clients ");
+                Console.WriteLine("[2] Add New Client ");
+                Console.WriteLine("[3] Find Client ");
+                Console.WriteLine("[4] Update Client ");
+                Console.WriteLine("[5] Delete Client");
+                Console.WriteLine("[0] Back to Main Menu");
+            }while(PerformEmployeeOption((enEmployeeOptions)ReadMenuOption()));  
+        }
+    }
+}

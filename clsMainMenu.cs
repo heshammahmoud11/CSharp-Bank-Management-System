@@ -3,17 +3,24 @@ using System;
 
 namespace BankManagementSystem
 {
-    internal class clsMainMenu
+    internal class clsMainMenu : clsScreen
     {
+        private readonly clsBankService _bank;
+
+        public clsMainMenu (clsBankService bank)
+        {
+            _bank = bank;
+        }
         public enum enMainMenuOptions
         {
-            eClient = 1, eEmployee  = 2, eExist = 0
+            eClient = 1, eEmployee  = 2, eExit = 0
         }
         private int ReadMenuOption()
         {
+            Console.WriteLine("\nPlease Chose your Role...");
+            
             while(true)
             {
-                Console.WriteLine("Please Chose your Role!");
                 string? optoin = Console.ReadLine();
                 
                 // Here we check on * valid integer number , * Exist in the last Enum
@@ -21,50 +28,55 @@ namespace BankManagementSystem
                 {
                     return Num;
                 }
-                Console.WriteLine("Invalid Choice, Please Enter a Valid Number.");
+                Console.WriteLine("\nInvalid Choice, Please Enter a Valid Number.");
             }
             
         }
 
-        public void ShowClientMenu()
+        private void ShowClientMenu()
         {
-            // Coming Soon
+            clsClientScreen client = new clsClientScreen(_bank);
+            client.ShowClientScreen();
         }
-        public void ShowEmployeeMenu()
+        private void ShowEmployeeMenu()
         {
-            // Coming Soon
+            clsEmployeeScreen employee = new clsEmployeeScreen(_bank);
+            employee.ShowEmployeeMenu();
         }
 
 
-        public void PerformMainMenuOption(enMainMenuOptions option)
+        private bool PerformMainMenuOption(enMainMenuOptions option)
         {
             switch(option)
             {
                 case enMainMenuOptions.eClient :
                 {
                     ShowClientMenu();
-                    break;
+                    return true;
                 }
                 case enMainMenuOptions.eEmployee :
                 {
                     ShowEmployeeMenu();
-                    break; 
+                    return true;
                 }
-                case enMainMenuOptions.eExist :
+                case enMainMenuOptions.eExit :
                 {
-                    break;  
+                     return false;  
                 }
             }
+            return true;
         }
         public void ShowMainMenu()
         {
-            Console.Clear();
-            Console.WriteLine("\t------ Welcome to The Bank System ------\n");
-            Console.WriteLine("\t------ Main Menu Screen ------\n");
-            Console.WriteLine("\t[1] I am a Client.\n");
-            Console.WriteLine("\t[2] I am an Employee\n");
-            Console.WriteLine("\t[0] Exist\n");
-            PerformMainMenuOption((enMainMenuOptions) ReadMenuOption());
+            do
+            {
+                
+                clsScreen.DrawHeader("** Main Menu Screen **");
+                Console.WriteLine("\t[1] I am a Client.");
+                Console.WriteLine("\t[2] I am an Employee");
+                Console.WriteLine("\t[0] Exit");    
+            }
+            while(PerformMainMenuOption((enMainMenuOptions) ReadMenuOption()));
         }
     }
 }

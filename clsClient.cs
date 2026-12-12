@@ -30,14 +30,13 @@ namespace BankManagementSystem
         public enOperationResults Deposit(decimal amount)
         {
             if(amount <= 0)
+            {
                 return enOperationResults.InvalidAmount;
+            }
             
-
             Balance += amount;
             return enOperationResults.Success;
             
-
-
         }
         public enOperationResults Withdraw(decimal amount)
         {

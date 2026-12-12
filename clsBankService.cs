@@ -91,9 +91,33 @@ namespace BankManagementSystem
         }
     
         // ================ Business Logic Operations =====================
-        public void ListAllClients()
+        public bool IsClientExists(string accountNumber)
         {
-            // Logic
+            clsClient? client  = FindClient(accountNumber);
+
+            if(client != null) return true;
+            else return false;
+
+            // return FindClient(accountNumber) != null;
+         }
+        public clsClient? FindClient(string accountNumber)
+        {
+           string SearchAccountNumber = accountNumber.Trim();
+
+           foreach(clsClient c in _clients)
+            {
+                if(string.Equals(c.AccountNumber, SearchAccountNumber, StringComparison.OrdinalIgnoreCase))
+                {
+                    return c;
+                }
+            }
+            return null;
+        }
+
+
+        public IReadOnlyList<clsClient> GetAllClients()
+        {
+            return _clients.AsReadOnly();
         }
         public void AddNewClient()
         {
@@ -107,11 +131,6 @@ namespace BankManagementSystem
         {
             // Logic
         }
-        public void FindClient()
-        {
-            // Logic
-        }
-
 
 
 
