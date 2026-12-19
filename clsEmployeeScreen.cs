@@ -46,6 +46,8 @@ namespace BankManagementSystem
         private void ShowFindClientScreen()
         {
             // Logic
+            clsFindClientScreen findClient = new clsFindClientScreen(_bank);
+            findClient.ShowFindClientScreen();
         }
         private void ShowUpdateClientScreen()
         {

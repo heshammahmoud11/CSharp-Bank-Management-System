@@ -28,6 +28,18 @@ namespace BankManagementSystem
             Console.WriteLine(new string(str, width));
         }
 
+        protected static void ShowClientCard(clsClient client)
+        {
+            Console.WriteLine();
+            Console.WriteLine("--------- Client Summary ---------");
+            Console.WriteLine($"Account Number : {client.AccountNumber}");
+            Console.WriteLine($"Full Name      : {client.FirstName} {client.LastName}");
+            Console.WriteLine($"Email          : {client.Email}");
+            Console.WriteLine($"Phone Number   : {client.PhoneNumber}");
+            Console.WriteLine($"Balance        : {client.Balance:N2}");
+            Console.WriteLine("----------------------------------");
+        }
+
         protected static void Pause()
         {
             Console.WriteLine();
