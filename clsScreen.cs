@@ -46,5 +46,24 @@ namespace BankManagementSystem
             Console.WriteLine("Press any Key to go Back."); 
             Console.ReadKey(true);
         }
+
+        protected static clsClient? ReadExistingClient(clsBankService bank)
+        {
+            clsClient? client;
+            bool searchAgain = false;
+            do
+            {    
+                string accountNumber = clsInputReader.ReadText("Enter The Account Number: ");
+                client = bank.FindClient(accountNumber);
+
+                if(client == null)
+                {
+                    Console.WriteLine($"Acount Number [{accountNumber}] is not found.");
+                    searchAgain = clsInputReader.ReadYesNo("\nDo You want to Enter Another Account Number?");
+                }   
+            }while(client == null && searchAgain);
+
+            return client;
+        }
     }
 }

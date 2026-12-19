@@ -16,21 +16,7 @@ namespace  BankManagementSystem
         {
             DrawHeader("*** Find Client Screen ***");
 
-             clsClient? client ;
-             bool result = false;
-
-            do
-            {
-                string accountNumber = clsInputReader.ReadText("Enter The Account Number : ");
-                client = _bank.FindClient(accountNumber);
-
-                if(client == null)
-                {
-                    Console.WriteLine($"\nAccount Number [{accountNumber}] Not Found.");
-                    result = clsInputReader.ReadYesNo("\nDo You wanna Enter another Account Number? ");
-                }
-
-            }while(client == null && result);
+             clsClient? client = ReadExistingClient(_bank);
 
             if(client == null)
             {

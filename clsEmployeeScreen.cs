@@ -12,7 +12,7 @@ namespace BankManagementSystem
         private enum enEmployeeOptions
         {
             eListClients = 1, eAddNewClient = 2, eFindClient = 3,
-            eUpdateClient = 4, eDeleteClient = 5, eBack2MainMenu = 0
+            eDeleteClient = 4, eUpdateClient = 5,eBack2MainMenu = 0
         }
 
         private int ReadMenuOption()
@@ -49,11 +49,13 @@ namespace BankManagementSystem
             clsFindClientScreen findClient = new clsFindClientScreen(_bank);
             findClient.ShowFindClientScreen();
         }
-        private void ShowUpdateClientScreen()
+        private void ShowDeleteClientScreen()
         {
             // Logic
+            clsDeleteClientScreen Delete_Client = new clsDeleteClientScreen(_bank);
+            Delete_Client.ShowDeleteClientScreen();
         }
-        private void ShowDeleteClientScreen()
+        private void ShowUpdateClientScreen()
         {
             // Logic
         }
@@ -78,15 +80,15 @@ namespace BankManagementSystem
                     ShowFindClientScreen();
                     return true;
                 }
-                case enEmployeeOptions.eUpdateClient :
-                {
-                    ShowUpdateClientScreen();
-                    return true;   
-                }
                 case enEmployeeOptions.eDeleteClient :
                 {
                     ShowDeleteClientScreen();
                     return true;    
+                }
+                case enEmployeeOptions.eUpdateClient :
+                {
+                    ShowUpdateClientScreen();
+                    return true;   
                 }
                 case enEmployeeOptions.eBack2MainMenu :
                 {
@@ -105,8 +107,8 @@ namespace BankManagementSystem
                 Console.WriteLine("[1] List All Clients ");
                 Console.WriteLine("[2] Add New Client ");
                 Console.WriteLine("[3] Find Client ");
-                Console.WriteLine("[4] Update Client ");
-                Console.WriteLine("[5] Delete Client");
+                Console.WriteLine("[4] Delete Client ");
+                Console.WriteLine("[5] Update Client");
                 Console.WriteLine("[0] Back to Main Menu");
             }while(PerformEmployeeOption((enEmployeeOptions)ReadMenuOption()));  
         }

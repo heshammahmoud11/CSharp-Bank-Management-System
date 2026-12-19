@@ -15,6 +15,13 @@ namespace BankManagementSystem
         
         private readonly List<clsClient> _clients;
 
+        public enum enClientOperationResult
+        {
+            eSuccess = 1, eInvalidData = 2,
+            eAlreadyExists = 3, eNotFound = 4, 
+            eSavedFailed = 5
+        }
+
        // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
         public clsBankService()
         {
@@ -80,14 +87,26 @@ namespace BankManagementSystem
                         client.Balance.ToString(CultureInfo.InvariantCulture));
         }
 
-        private void SaveClientDataInFile()
+        private bool SaveClientDataInFile()
         {
-            using(StreamWriter myFile = new StreamWriter(_clientFilePath, append : false))
-            {
-                foreach (clsClient c in _clients)
+            try
+            {        
+                using(StreamWriter myFile = new StreamWriter(_clientFilePath, append : false))
                 {
-                    myFile.WriteLine(ConvertClientObjectToString(c));
+                    foreach (clsClient c in _clients)
+                    {
+                        myFile.WriteLine(ConvertClientObjectToString(c));
+                    }
+                    return true;
                 }
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false; 
             }
         }
 
@@ -113,11 +132,6 @@ namespace BankManagementSystem
         }
     
         // ================ Business Logic Operations =====================
-        public enum enAddNewClientResult
-        {
-            eSuccess = 1, eInvalidData = 2, 
-            eAlreadyExists = 3, eSaveFaild = 4
-        }
         public bool IsClientExists(string accountNumber)
         {
             clsClient? client  = FindClient(accountNumber);
@@ -157,30 +171,53 @@ namespace BankManagementSystem
         {
             return _clients.AsReadOnly();
         }
-        public enAddNewClientResult AddNewClient(clsClient client)
+        public enClientOperationResult AddNewClient(clsClient client)
         {
             if(client == null || !IsValidClientData(client))
-                return enAddNewClientResult.eInvalidData;
+                return enClientOperationResult.eInvalidData;
             
             if(IsClientExists(client.AccountNumber))
-                return enAddNewClientResult.eAlreadyExists;
+                return enClientOperationResult.eAlreadyExists;
             
+            // Save the client info in the client.txt
             if(!SaveOneLine2File(client))
-                return enAddNewClientResult.eSaveFaild;
+                return enClientOperationResult.eSavedFailed;
             
             // Update the clients List (Ram Memory)
             _clients.Add(client);
-            return enAddNewClientResult.eSuccess;
+            return enClientOperationResult.eSuccess;
             
         }
-        public void DeleteClient()
+        public enClientOperationResult DeleteClient(string accountNumber)
         {
-            // Logic
+            clsClient? client = FindClient(accountNumber);
+
+            if(client == null)
+            {
+                return enClientOperationResult.eNotFound;
+            }
+
+            // remove Client From Ram First
+            int ClientIndex = _clients.IndexOf(client);
+            _clients.Remove(client); 
+
+            bool Saved = SaveClientDataInFile();
+
+            if(!Saved)
+            {
+                _clients.Insert(ClientIndex, client); // Undo, return 2 same position
+                return enClientOperationResult.eSavedFailed;
+            }
+            
+            // Changes Updated
+            return enClientOperationResult.eSuccess;
         }
         public void UpdateClientInfo()
         {
             // Logic
         }
+
+
 
 
 
