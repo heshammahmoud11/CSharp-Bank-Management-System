@@ -31,14 +31,17 @@ namespace BankManagementSystem
             }
         }
 
-
         private void ShowListClientsScreen()
         {
             // Logic
+            clsListAllClients clientsList = new clsListAllClients(_bank);
+            clientsList.ShowAllClients();
         }
         private void ShowAddNewClientScreen()
         {
             // Logic
+            clsAddNewClientScreen addClient = new clsAddNewClientScreen(_bank);
+            addClient.ShowAddNewClientScreen(); 
         }
         private void ShowFindClientScreen()
         {

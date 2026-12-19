@@ -7,7 +7,8 @@ namespace BankManagementSystem
     {
         static void Main(string[] args)
         {
-            clsMainMenu start = new clsMainMenu();
+            clsBankService _bank = new clsBankService();
+            clsMainMenu start = new clsMainMenu(_bank);
             start.ShowMainMenu();
         }
     }

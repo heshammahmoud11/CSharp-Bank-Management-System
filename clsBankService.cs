@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Globalization;
 using System.ComponentModel.DataAnnotations;
+using System.Linq.Expressions;
 
 namespace BankManagementSystem
 {
@@ -89,12 +90,37 @@ namespace BankManagementSystem
                 }
             }
         }
+
+        private bool SaveOneLine2File(clsClient client)
+        {
+            try
+            {          
+                using (StreamWriter myFile = new StreamWriter(_clientFilePath, append: true))
+                {
+                    myFile.WriteLine(ConvertClientObjectToString(client));
+                }
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+            catch(UnauthorizedAccessException)
+            {
+                return false;
+            }
+           
+        }
     
         // ================ Business Logic Operations =====================
+        public enum enAddNewClientResult
+        {
+            eSuccess = 1, eInvalidData = 2, 
+            eAlreadyExists = 3, eSaveFaild = 4
+        }
         public bool IsClientExists(string accountNumber)
         {
             clsClient? client  = FindClient(accountNumber);
-
             if(client != null) return true;
             else return false;
 
@@ -114,14 +140,38 @@ namespace BankManagementSystem
             return null;
         }
 
+        private static bool IsValidClientData(clsClient client)
+        {
+            string[] fields = {client.AccountNumber, client.FirstName, client.LastName,
+                               client.Email, client.PhoneNumber};
+            
+            foreach(string input in fields)
+            {
+                if(string.IsNullOrWhiteSpace(input)) return false;
+                if(input.Contains(seperator)) return false;
+            }
 
+            return client.Balance >= 0;
+        }
         public IReadOnlyList<clsClient> GetAllClients()
         {
             return _clients.AsReadOnly();
         }
-        public void AddNewClient()
+        public enAddNewClientResult AddNewClient(clsClient client)
         {
-            // Logic
+            if(client == null || !IsValidClientData(client))
+                return enAddNewClientResult.eInvalidData;
+            
+            if(IsClientExists(client.AccountNumber))
+                return enAddNewClientResult.eAlreadyExists;
+            
+            if(!SaveOneLine2File(client))
+                return enAddNewClientResult.eSaveFaild;
+            
+            // Update the clients List (Ram Memory)
+            _clients.Add(client);
+            return enAddNewClientResult.eSuccess;
+            
         }
         public void DeleteClient()
         {
