@@ -65,5 +65,44 @@ namespace BankManagementSystem
 
             return client;
         }
+
+        protected static void ShowResultMessage(clsBankService.enClientOperationResult result, string successMessage)
+        {
+            switch(result)
+            {
+                case clsBankService.enClientOperationResult.eInvalidData :
+                {
+                    Console.WriteLine("Invalid data: fields can't be empty or contain \"#//#\".");
+                    break; 
+                }
+                case clsBankService.enClientOperationResult.eInsufficientBalance :
+                {
+                    Console.WriteLine("Insufficient balance.");
+                    break; 
+                }
+                case clsBankService.enClientOperationResult.eNotFound :
+                {
+                    Console.WriteLine("Accont Number Not found.");
+                    break; 
+                }
+                case clsBankService.enClientOperationResult.eAlreadyExists :
+                {
+                    Console.WriteLine($"Account number already exists.");
+                    break; 
+                }
+                case clsBankService.enClientOperationResult.eSavedFailed :
+                {
+                    Console.WriteLine("Couldn't save the client to the file. Please try again.");
+                    break; 
+                }
+                case clsBankService.enClientOperationResult.eSuccess :
+                {
+                    Console.WriteLine(successMessage);
+                    break; 
+                }
+            }
+        
+        }
     }
-}
+
+}   

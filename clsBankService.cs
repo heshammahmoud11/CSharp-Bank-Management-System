@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Globalization;
-using System.ComponentModel.DataAnnotations;
-using System.Linq.Expressions;
 
 namespace BankManagementSystem
 {
@@ -19,7 +16,7 @@ namespace BankManagementSystem
         {
             eSuccess = 1, eInvalidData = 2,
             eAlreadyExists = 3, eNotFound = 4, 
-            eSavedFailed = 5
+            eSavedFailed = 5, eInsufficientBalance = 6
         }
 
        // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
@@ -244,6 +241,33 @@ namespace BankManagementSystem
                 return enClientOperationResult.eSavedFailed;
             }
             return enClientOperationResult.eSuccess;
+        }
+
+
+        public enClientOperationResult PerformDeposit(string accountNumber, decimal amount)
+        {
+            clsClient? client =  FindClient(accountNumber);
+
+           if(client == null) return enClientOperationResult.eNotFound;
+            
+
+           clsClient.enOperationResults result =  client.Deposit(amount);
+
+           if(result == clsClient.enOperationResults.InsufficientBalance)
+                return enClientOperationResult.eInsufficientBalance;
+
+            if(result == clsClient.enOperationResults.InvalidAmount)
+                return enClientOperationResult.eInvalidData;
+
+
+            if(!SaveClientDataInFile())
+            {
+                client.Withdraw(amount);
+                return enClientOperationResult.eSavedFailed; 
+            }
+
+            return enClientOperationResult.eSuccess; 
+            
         }
         
     }

@@ -1,7 +1,5 @@
 
 using System;
-using System.ComponentModel.DataAnnotations;
-using System.Drawing;
 
 namespace BankManagementSystem
 {
@@ -45,6 +43,7 @@ namespace BankManagementSystem
             {
                 Console.WriteLine("No Clients Exist.");
                 Pause();
+                return;
             }
 
             PrintTableHeader();

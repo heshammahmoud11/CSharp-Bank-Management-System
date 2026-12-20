@@ -21,34 +21,6 @@ namespace BankManagementSystem
             return new clsClient(current.AccountNumber, firstName,lastName, email, phoneNumber, current.Balance);
         }
 
-        private static void ShowResultMessage( clsBankService.enClientOperationResult result)
-        {
-            switch(result)
-            {
-                case clsBankService.enClientOperationResult.eNotFound :
-                {
-                    Console.WriteLine("\nThe Client Info Not Found.");
-                    break;
-                }
-                case clsBankService.enClientOperationResult.eSavedFailed :
-                {
-                    Console.WriteLine("\nThe Client Not Saved.");
-                    break;
-                }
-                case clsBankService.enClientOperationResult.eInvalidData :
-                {
-                    Console.WriteLine("\nThe Data is Invalid.");
-                    break;
-                }
-                case clsBankService.enClientOperationResult.eSuccess :
-                {
-                    Console.WriteLine("\nThe Client Info Updated Successfully.");
-                    break;
-                }
-            }
-        }
-
-
         public void ShowUpdateClientScreen()
         {
             DrawHeader("*** Update Client Screen ***");
@@ -72,12 +44,12 @@ namespace BankManagementSystem
                 return;
             }
 
-            clsClient? newInfo = ReadClientInfo2Update(client);
+            clsClient newInfo = ReadClientInfo2Update(client);
 
             clsBankService.enClientOperationResult result = 
             _bank.UpdateClientInfo(client.AccountNumber, newInfo);
 
-            ShowResultMessage(result);
+            ShowResultMessage(result, $"Client [{client.AccountNumber}] Updated Successfully.");
 
             // Print Updated Client Card
             if(result == clsBankService.enClientOperationResult.eSuccess)

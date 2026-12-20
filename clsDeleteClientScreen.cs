@@ -12,29 +12,6 @@ namespace BankManagementSystem
             _bank = bank;
         }
 
-
-        private static void  ShowResultMessage(clsBankService.enClientOperationResult result, string accountNumber)
-        {
-            switch(result)
-            {
-                case clsBankService.enClientOperationResult.eSuccess :
-                {
-                    Console.WriteLine("Client Deleted Successfully.");
-                    break;  
-                }
-                case clsBankService.enClientOperationResult.eNotFound :
-                {
-                    Console.WriteLine("Client Not Found.");
-                    break;  
-                }
-                case clsBankService.enClientOperationResult.eSavedFailed :
-                {
-                    Console.WriteLine("Save Failed!.");
-                    break;  
-                }
-            }
-        }
-
         public void ShowDeleteClientScreen()
         {
             DrawHeader("*** Delete Client Screen ***"); 
@@ -57,7 +34,7 @@ namespace BankManagementSystem
             }
 
             clsBankService.enClientOperationResult result = _bank.DeleteClient(client.AccountNumber);
-            ShowResultMessage(result, client.AccountNumber);
+            ShowResultMessage(result, $"Client with Account Number [{client.AccountNumber}] Deleted Successfully.");
             Pause();
         }
         

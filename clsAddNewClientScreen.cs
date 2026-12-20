@@ -35,33 +35,6 @@ namespace BankManagementSystem
             return new clsClient(accountNumber, firstName, lastName, email, phoneNumber, balance);
         }
 
-        private static void ShowResultMessage(clsBankService.enClientOperationResult result, string accountNumber)
-        {
-            switch(result)
-            {
-                case clsBankService.enClientOperationResult.eInvalidData :
-                {
-                    Console.WriteLine("Invalid data: fields can't be empty or contain \"#//#\".");
-                    break; 
-                }
-                case clsBankService.enClientOperationResult.eAlreadyExists :
-                {
-                    Console.WriteLine($"Account number [{accountNumber}] already exists.");
-                    break; 
-                }
-                case clsBankService.enClientOperationResult.eSavedFailed :
-                {
-                    Console.WriteLine("Couldn't save the client to the file. Please try again.");
-                    break; 
-                }
-                case clsBankService.enClientOperationResult.eSuccess :
-                {
-                    Console.WriteLine($"Client [{accountNumber}] added successfully.");
-                    break; 
-                }
-            }
-  
-        }
         public void ShowAddNewClientScreen()
         {
             DrawHeader("** Add New Client Screen **");
@@ -83,7 +56,7 @@ namespace BankManagementSystem
             }
 
             clsBankService.enClientOperationResult SaveClient = _bank.AddNewClient(client);
-            ShowResultMessage(SaveClient, accountNumber);
+            ShowResultMessage(SaveClient, $"Client [{client.AccountNumber} Addedd Successfully]");
             Pause();   
         }
     }

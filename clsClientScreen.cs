@@ -38,6 +38,8 @@ namespace BankManagementSystem
         private void ShowDepositScreen()
         {
            // Logic   
+           clsDepositScreen deposit = new clsDepositScreen(_bank);
+           deposit.ShowDepositScreen();
         }
         private void ShowWithdrawScreen()
         {
