@@ -212,16 +212,39 @@ namespace BankManagementSystem
             // Changes Updated
             return enClientOperationResult.eSuccess;
         }
-        public void UpdateClientInfo()
+        public enClientOperationResult UpdateClientInfo(string accountNumber, clsClient? NewClient)
         {
-            // Logic
+            clsClient? OldClient = FindClient(accountNumber); 
+            if(OldClient == null)
+                return enClientOperationResult.eNotFound;
+
+            if(NewClient == null)
+                return enClientOperationResult.eInvalidData;
+            
+            // Final Client 
+            clsClient FinalClient = new clsClient(
+                OldClient.AccountNumber, 
+                NewClient.FirstName, 
+                NewClient.LastName, 
+                NewClient.Email, 
+                NewClient.PhoneNumber, 
+                OldClient.Balance);
+            
+            if(!IsValidClientData(FinalClient))
+                return enClientOperationResult.eInvalidData;
+
+            //Update the info in the Ram(clients list)
+            int OldClientIndex = _clients.IndexOf(OldClient);
+            _clients[OldClientIndex] = FinalClient;
+
+            // Update the info in file
+            if(!SaveClientDataInFile())
+            {
+                _clients[OldClientIndex] = OldClient; // Undo
+                return enClientOperationResult.eSavedFailed;
+            }
+            return enClientOperationResult.eSuccess;
         }
-
-
-
-
-
-
         
     }
 }

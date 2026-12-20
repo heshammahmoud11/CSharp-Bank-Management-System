@@ -57,7 +57,8 @@ namespace BankManagementSystem
         }
         private void ShowUpdateClientScreen()
         {
-            // Logic
+            clsUpdateClientScreen updateClient = new clsUpdateClientScreen(_bank);
+            updateClient.ShowUpdateClientScreen();
         }
 
 
