@@ -22,7 +22,8 @@ namespace BankManagementSystem
                 Pause();
                 return;
             }
-            ShowClientCard(client);
+            
+            ShowAccountSummary(client);
 
             decimal depositAmount = clsInputReader.ReadDecimal("\nEnter The Amount want to Deposit: ");
             Console.WriteLine($"\nYou will deposit : {depositAmount:N2} \nNew Balance will be : {(client.Balance + depositAmount):N2}");

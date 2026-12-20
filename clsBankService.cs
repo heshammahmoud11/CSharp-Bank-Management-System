@@ -267,7 +267,36 @@ namespace BankManagementSystem
             }
 
             return enClientOperationResult.eSuccess; 
-            
+        }
+
+        public enClientOperationResult PeformWithdraw(string accountNumber, decimal amount)
+        {
+            clsClient? client = FindClient(accountNumber);
+
+            if(client == null)
+            {
+                return enClientOperationResult.eNotFound;
+            }
+
+            clsClient.enOperationResults withdrawResult = client.Withdraw(amount);
+
+            if(withdrawResult == clsClient.enOperationResults.InsufficientBalance)
+            {
+                return enClientOperationResult.eInsufficientBalance;
+            }
+            if(withdrawResult == clsClient.enOperationResults.InvalidAmount)
+            {
+                return enClientOperationResult.eInvalidData;
+            }
+
+
+            if(!SaveClientDataInFile())
+            {
+                client.Deposit(amount);
+                return enClientOperationResult.eSavedFailed;
+            }
+
+            return enClientOperationResult.eSuccess;
         }
         
     }

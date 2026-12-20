@@ -44,6 +44,8 @@ namespace BankManagementSystem
         private void ShowWithdrawScreen()
         {
            // Logic   
+           clsWithdrawScreen withdraw = new clsWithdrawScreen(_bank);
+           withdraw.ShowWithdrawScreen();
             
         }
         private void ShowCheckBalanceScreen()

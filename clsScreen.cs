@@ -39,6 +39,15 @@ namespace BankManagementSystem
             Console.WriteLine($"Balance        : {client.Balance:N2}");
             Console.WriteLine("----------------------------------");
         }
+        protected static void ShowAccountSummary(clsClient client)
+        {
+            Console.WriteLine();
+            Console.WriteLine("--------- Account Summary ---------");
+            Console.WriteLine($"Account Number : {client.AccountNumber}");
+            Console.WriteLine($"Full Name      : {client.FirstName} {client.LastName}");
+            Console.WriteLine($"Balance        : {client.Balance:N2}");
+            Console.WriteLine("----------------------------------");
+        }
 
         protected static void Pause()
         {
