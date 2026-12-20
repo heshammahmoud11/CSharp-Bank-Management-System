@@ -16,8 +16,6 @@ namespace BankManagementSystem
         {
             DrawHeader("*** WithDraw Screen ***");
              
-            
-
             clsClient? client = ReadExistingClient(_bank);
 
             if(client == null)

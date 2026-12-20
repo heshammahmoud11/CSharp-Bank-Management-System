@@ -51,6 +51,8 @@ namespace BankManagementSystem
         private void ShowCheckBalanceScreen()
         {
            // Logic   
+           clsCheckBalanceScreen checkBalance =  new clsCheckBalanceScreen(_bank);
+           checkBalance.ShowCheckBalanceScreen();
             
         }
         private void ShowTransactionHistoryScreen()
