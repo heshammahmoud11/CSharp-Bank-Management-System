@@ -9,7 +9,7 @@ namespace BankManagementSystem
     {
         const string seperator = "#//#";
         private readonly string _clientFilePath = @"/home/hesham/C# - Projects/Bank-Management-System-V1.0/Clients.txt"; 
-        
+        private readonly string _TransactionFilePath = @"/home/hesham/C# - Projects/Bank-Management-System-V1.0/Transactions.txt";
         private readonly List<clsClient> _clients;
 
         public enum enClientOperationResult
@@ -42,6 +42,20 @@ namespace BankManagementSystem
                 balance :      decimal.Parse(Fields[5], CultureInfo.InvariantCulture)
             );
            
+        }
+
+        private static clsTransaction ConvertStringLine2TransactionObj(string line)
+        {
+            string[] Fields = line.Split(seperator);
+
+            return new clsTransaction
+            (
+                accountNumber  : Fields[0],
+                transactionType: Enum.Parse<enTransactionType>(Fields[1]),
+                amount         : decimal.Parse(Fields[2], CultureInfo.InvariantCulture),
+                balanceAfter   : decimal.Parse(Fields[3], CultureInfo.InvariantCulture),
+                dt             : DateTime.Parse(Fields[4],CultureInfo.InvariantCulture) 
+            );
         }
 
         private List<clsClient> LoadAllClientsFromFile()
@@ -82,6 +96,17 @@ namespace BankManagementSystem
                         client.Email,
                         client.PhoneNumber,
                         client.Balance.ToString(CultureInfo.InvariantCulture));
+        }
+
+        private static string ConvertTransactionObj2String(clsTransaction transaction)
+        {
+            return string.Join(seperator,
+            transaction.AccountNumber,
+            transaction.TransactionType,
+            transaction.Amount.ToString(CultureInfo.InvariantCulture),
+            transaction.BalanceAfter.ToString(CultureInfo.InvariantCulture),
+            transaction.Date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+            );
         }
 
         private bool SaveClientDataInFile()
@@ -266,6 +291,10 @@ namespace BankManagementSystem
                 return enClientOperationResult.eSavedFailed; 
             }
 
+            // Record Transaction
+            clsTransaction trans = new clsTransaction(client.AccountNumber,enTransactionType.eDeposit, amount, client.Balance, DateTime.Now);
+            RecordTransaction(trans);
+            
             return enClientOperationResult.eSuccess; 
         }
 
@@ -296,8 +325,66 @@ namespace BankManagementSystem
                 return enClientOperationResult.eSavedFailed;
             }
 
+            // Record Transaction
+            clsTransaction trans = new clsTransaction(client.AccountNumber,enTransactionType.eWithdraw, amount, client.Balance, DateTime.Now);
+            RecordTransaction(trans);
+            
             return enClientOperationResult.eSuccess;
         }
+
+        // -------- Transaction Logic --------------
+
+        // 1- Record The Transaction Operatoins (write)
+
+        private bool RecordTransaction(clsTransaction transaction)
+        {
+            try
+            {     
+                using(StreamWriter myFile = new StreamWriter(_TransactionFilePath, append: true))
+                {
+                    myFile.WriteLine(ConvertTransactionObj2String(transaction));
+                    return true;
+                }
+            }
+            catch(IOException)
+            {
+                return false;
+            }
+            catch(UnauthorizedAccessException)
+            {
+                return false;
+            }
+        }
+
+        public IReadOnlyList<clsTransaction> GetTransactionHistory(string accountNumber)
+        {
+            List<clsTransaction> Transactions = new List<clsTransaction>();
+
+            if(!File.Exists(_TransactionFilePath) || string.IsNullOrWhiteSpace(accountNumber))
+                return Transactions;
+            
+            string target = accountNumber.Trim();
+
+            using(StreamReader myFile = new StreamReader(_TransactionFilePath))
+            {
+                string? line; 
+
+                while((line = myFile.ReadLine() ) != null)
+                {
+                    if(string.IsNullOrWhiteSpace(line)) 
+                      continue;
+
+                    clsTransaction tran  = ConvertStringLine2TransactionObj(line);
+                    if(string.Equals(tran.AccountNumber, target, StringComparison.OrdinalIgnoreCase))
+                       Transactions.Add(tran);
+                    
+                }
+            }
+
+            return Transactions;
+        }
+
+
         
     }
 }

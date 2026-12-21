@@ -29,6 +29,13 @@ namespace BankManagementSystem
             decimal withdrawAmount = clsInputReader.ReadDecimal("\nEnter The Amount to Withdraw: ");
             bool confirmWithdraw = clsInputReader.ReadYesNo($"\nYou Want to Withdraw: {withdrawAmount:N2}\nYour New Balance will be : {(client.Balance - withdrawAmount):N2}\nAgree? ");
 
+            if(!confirmWithdraw)
+            {
+                Console.WriteLine("\nWithdraw Has been Cancelled");
+                Pause();
+                return;
+            }
+
             clsBankService.enClientOperationResult WithdrawResult = _bank.PeformWithdraw(client.AccountNumber, withdrawAmount);
 
             ShowResultMessage(WithdrawResult, $"The withdraw Transaction Done Successfully.\nThe New Balance : {client.Balance:N2}");

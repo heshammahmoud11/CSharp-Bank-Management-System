@@ -58,6 +58,8 @@ namespace BankManagementSystem
         private void ShowTransactionHistoryScreen()
         {
            // Logic   
+           clsTransactionsScreen transaction = new clsTransactionsScreen(_bank);
+           transaction.ShowTransactoinHistoryScreen(); 
             
         }
 

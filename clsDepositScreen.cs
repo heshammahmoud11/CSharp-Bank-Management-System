@@ -31,7 +31,7 @@ namespace BankManagementSystem
 
             if(!confirmDeposit)
             {
-                Console.WriteLine("\nDeposit Cancelled.");
+                Console.WriteLine("\nDeposit Has been Cancelled.");
                 Pause();
                 return;
             }

@@ -56,7 +56,7 @@ namespace BankManagementSystem
             }
 
             clsBankService.enClientOperationResult SaveClient = _bank.AddNewClient(client);
-            ShowResultMessage(SaveClient, $"Client [{client.AccountNumber} Addedd Successfully]");
+            ShowResultMessage(SaveClient, $"Client [{client.AccountNumber}] Addedd Successfully");
             Pause();   
         }
     }

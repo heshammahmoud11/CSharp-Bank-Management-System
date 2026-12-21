@@ -7,7 +7,7 @@ namespace BankManagementSystem
     {
         private const int AccountWidth = 15;
         private const int NameWidth    = 17;
-        private const int EmailWidth   = 20;
+        private const int EmailWidth   = 25;
         private const int PhoneWidth   = 15;
         private const int BalanceWidth = 14;
         private const int TableWidth   = AccountWidth + NameWidth + EmailWidth
