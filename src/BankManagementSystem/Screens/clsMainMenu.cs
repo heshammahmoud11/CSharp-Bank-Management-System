@@ -70,6 +70,12 @@ namespace BankManagementSystem.Screens
         }
         public void ShowMainMenu()
         {
+            if(_bank.SkippedLine > 0)
+            {
+                Console.Clear();
+                Console.WriteLine($"⚠ Warning: [{_bank.SkippedLine}] client record(s) could not be read. Please Contact IT.");
+                clsScreen.Pause(); 
+            }
             do
             {
                 

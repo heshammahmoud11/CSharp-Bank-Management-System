@@ -48,6 +48,7 @@ namespace BankManagementSystem.Screens
                 return;
             }
 
+
             PrintTableHeader();
             DrawLine(TableWidth);
     
