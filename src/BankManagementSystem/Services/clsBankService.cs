@@ -11,8 +11,8 @@ namespace BankManagementSystem.Services
     public class clsBankService
     {
         const string seperator = "#//#";
-        private readonly string _clientFilePath = @"/home/hesham/C# - Projects/Bank-Management-System-V1.0/Clients.txt"; 
-        private readonly string _TransactionFilePath = @"/home/hesham/C# - Projects/Bank-Management-System-V1.0/Transactions.txt";
+        private readonly string _clientFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Clients.txt");
+        private readonly string _TransactionFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Transactions.txt");
         private readonly List<clsClient> _clients;
 
         public enum enClientOperationResult
