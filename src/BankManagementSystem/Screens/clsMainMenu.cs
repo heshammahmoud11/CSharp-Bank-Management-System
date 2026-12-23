@@ -1,7 +1,9 @@
 using System;
+using BankManagementSystem.Services;
 
 
-namespace BankManagementSystem
+
+namespace BankManagementSystem.Screens
 {
     internal class clsMainMenu : clsScreen
     {
