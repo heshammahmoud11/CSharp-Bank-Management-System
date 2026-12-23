@@ -14,6 +14,7 @@ namespace BankManagementSystem.Services
         private readonly string _clientFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Clients.txt");
         private readonly string _TransactionFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Transactions.txt");
         private readonly List<clsClient> _clients;
+        public int SkippedLine{get; private set;}
 
         public enum enClientOperationResult
         {
@@ -30,34 +31,66 @@ namespace BankManagementSystem.Services
        // ================== File Operations ==================
 
        // 1- Reading From File
-        private static clsClient ConvertLine2ClientObject(string line)
+        private static clsClient? ConvertLine2ClientObject(string line)
         {
             string[] Fields = line.Split(seperator);
 
             // return an object as a constructor
+            if(Fields.Length != 6)
+            {
+                return null;
+            }
+            if(!decimal.TryParse(Fields[5], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
+            {
+                return null;
+            }
             return new clsClient
             (
                 accountNumber: Fields[0],
-                firstName :    Fields[1],
-                lastName :     Fields[2],
-                email :        Fields[3],
-                phoneNumber :  Fields[4],
-                balance :      decimal.Parse(Fields[5], CultureInfo.InvariantCulture)
+                firstName    : Fields[1],
+                lastName     : Fields[2],
+                email        : Fields[3],
+                phoneNumber  : Fields[4],
+                balance      : balance
             );
            
         }
 
-        private static clsTransaction ConvertStringLine2TransactionObj(string line)
+        private static clsTransaction? ConvertStringLine2TransactionObj(string line)
         {
             string[] Fields = line.Split(seperator);
+
+            if(Fields.Length != 5)
+            {
+                return null;
+            }
+
+            if(!Enum.TryParse<enTransactionType>(Fields[1], out enTransactionType TransType))
+            {
+                return null;
+            }
+            if(!decimal.TryParse(Fields[2],NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount))
+            {
+                return null;
+            }
+
+            if(!decimal.TryParse(Fields[3],NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
+            {
+                return null;
+            }
+
+            if(!DateTime.TryParse(Fields[4],CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
+            {
+                return null;
+            }
 
             return new clsTransaction
             (
                 accountNumber  : Fields[0],
-                transactionType: Enum.Parse<enTransactionType>(Fields[1]),
-                amount         : decimal.Parse(Fields[2], CultureInfo.InvariantCulture),
-                balanceAfter   : decimal.Parse(Fields[3], CultureInfo.InvariantCulture),
-                dt             : DateTime.Parse(Fields[4],CultureInfo.InvariantCulture) 
+                transactionType: TransType,
+                amount         : amount,
+                balanceAfter   : balance,
+                dt             : date
             );
         }
 
@@ -78,7 +111,14 @@ namespace BankManagementSystem.Services
                     // skip blank lines
                     if(string.IsNullOrWhiteSpace(line))
                        continue;
-                    ClientsData.Add(ConvertLine2ClientObject(line));
+
+                    clsClient? convertClient = ConvertLine2ClientObject(line);
+                    if(convertClient == null)
+                    {
+                        SkippedLine++;
+                        continue;
+                    }
+                    ClientsData.Add(convertClient);
                 }
 
             }
@@ -377,9 +417,13 @@ namespace BankManagementSystem.Services
                     if(string.IsNullOrWhiteSpace(line)) 
                       continue;
 
-                    clsTransaction tran  = ConvertStringLine2TransactionObj(line);
+                    clsTransaction? tran  = ConvertStringLine2TransactionObj(line);
+                    if(tran == null)
+                    {
+                        continue;
+                    }
                     if(string.Equals(tran.AccountNumber, target, StringComparison.OrdinalIgnoreCase))
-                       Transactions.Add(tran);
+                        Transactions.Add(tran);
                     
                 }
             }
