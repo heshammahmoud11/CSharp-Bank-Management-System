@@ -1,7 +1,7 @@
 using System;
  
 
-namespace BankManagementSystem
+namespace BankManagementSystem.Models
 {
     public class clsPerson
     {

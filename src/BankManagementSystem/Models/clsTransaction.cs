@@ -1,6 +1,6 @@
 using System;
 
-namespace BankManagementSystem
+namespace BankManagementSystem.Models
 {
     public enum enTransactionType
     {

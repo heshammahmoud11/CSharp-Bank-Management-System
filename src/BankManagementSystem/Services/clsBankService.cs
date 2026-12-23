@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
 
-namespace BankManagementSystem
+using BankManagementSystem.Models;
+
+
+namespace BankManagementSystem.Services
 {
     public class clsBankService
     {

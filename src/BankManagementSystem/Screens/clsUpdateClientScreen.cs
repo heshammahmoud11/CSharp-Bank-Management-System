@@ -1,7 +1,10 @@
 using System;
+using BankManagementSystem.Services;
+using BankManagementSystem.Models;
 
 
-namespace BankManagementSystem
+
+namespace BankManagementSystem.Screens
 {
     public class clsUpdateClientScreen : clsScreen
     {
