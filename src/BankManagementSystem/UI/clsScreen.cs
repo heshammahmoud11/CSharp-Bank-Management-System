@@ -4,7 +4,7 @@ using BankManagementSystem.Models;
 
 
 
-namespace BankManagementSystem.Screens
+namespace BankManagementSystem.UI
 {
     public abstract class clsScreen
     {

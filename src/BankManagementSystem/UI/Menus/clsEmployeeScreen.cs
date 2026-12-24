@@ -1,8 +1,10 @@
 using System;
 using BankManagementSystem.Services;
+using BankManagementSystem.UI.Screens.Employee;
 
 
-namespace BankManagementSystem.Screens
+
+namespace BankManagementSystem.UI.Menus
 {
     public class clsEmployeeScreen : clsScreen
     {

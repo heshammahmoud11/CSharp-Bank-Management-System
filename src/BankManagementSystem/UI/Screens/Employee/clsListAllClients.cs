@@ -3,8 +3,7 @@ using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
 
-namespace BankManagementSystem.Screens
-{
+namespace BankManagementSystem.UI.Screens.Employee{
     public class clsListAllClients : clsScreen
     {
         private const int AccountWidth = 15;
