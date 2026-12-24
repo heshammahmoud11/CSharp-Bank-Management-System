@@ -10,12 +10,14 @@ namespace BankManagementSystem.Services
 {
     public class clsBankService
     {
-        const string seperator = "#//#";
-        private readonly string _clientFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Clients.txt");
+
         private readonly string _TransactionFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Transactions.txt");
+
+
+        private readonly string _clientFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Clients.txt");
+        private const string seperator = "#//#";
         private readonly List<clsClient> _clients;
         public int SkippedLine{get; private set;}
-
 
        // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
         public clsBankService()
@@ -25,30 +27,6 @@ namespace BankManagementSystem.Services
        // ================== File Operations ==================
 
        // 1- Reading From File
-        private static clsClient? ConvertLine2ClientObject(string line)
-        {
-            string[] Fields = line.Split(seperator);
-
-            // return an object as a constructor
-            if(Fields.Length != 6)
-            {
-                return null;
-            }
-            if(!decimal.TryParse(Fields[5], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
-            {
-                return null;
-            }
-            return new clsClient
-            (
-                accountNumber: Fields[0],
-                firstName    : Fields[1],
-                lastName     : Fields[2],
-                email        : Fields[3],
-                phoneNumber  : Fields[4],
-                balance      : balance
-            );
-           
-        }
 
         private static clsTransaction? ConvertStringLine2TransactionObj(string line)
         {
@@ -88,6 +66,43 @@ namespace BankManagementSystem.Services
             );
         }
 
+
+        private static string ConvertClientObjectToString(clsClient client)
+        {
+            return 
+            string.Join(seperator, 
+                        client.AccountNumber,
+                        client.FirstName,
+                        client.LastName,
+                        client.Email,
+                        client.PhoneNumber,
+                        client.Balance.ToString(CultureInfo.InvariantCulture));
+        }
+        // 2- Writing in the File
+        private static clsClient? ConvertLine2ClientObject(string line)
+        {
+            string[] Fields = line.Split(seperator);
+
+            // return an object as a constructor
+            if(Fields.Length != 6)
+            {
+                return null;
+            }
+            if(!decimal.TryParse(Fields[5], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
+            {
+                return null;
+            }
+            return new clsClient
+            (
+                accountNumber: Fields[0],
+                firstName    : Fields[1],
+                lastName     : Fields[2],
+                email        : Fields[3],
+                phoneNumber  : Fields[4],
+                balance      : balance
+            );
+           
+        }
         private List<clsClient> LoadAllClientsFromFile()
         {
             List<clsClient> ClientsData = new List<clsClient>();
@@ -116,25 +131,8 @@ namespace BankManagementSystem.Services
                 }
 
             }
-
             return ClientsData;
-            
         }
-       
-        // 2- Writing in the File
-
-        private static string ConvertClientObjectToString(clsClient client)
-        {
-            return 
-            string.Join(seperator, 
-                        client.AccountNumber,
-                        client.FirstName,
-                        client.LastName,
-                        client.Email,
-                        client.PhoneNumber,
-                        client.Balance.ToString(CultureInfo.InvariantCulture));
-        }
-
         private static string ConvertTransactionObj2String(clsTransaction transaction)
         {
             return string.Join(seperator,
