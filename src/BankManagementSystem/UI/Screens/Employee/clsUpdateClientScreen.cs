@@ -1,6 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
+using BankManagementSystem.Enums;
 
 
 
@@ -48,13 +49,13 @@ namespace BankManagementSystem.UI.Screens.Employee{
 
             clsClient newInfo = ReadClientInfo2Update(client);
 
-            clsBankService.enClientOperationResult result = 
+            enClientOperationResult result = 
             _bank.UpdateClientInfo(client.AccountNumber, newInfo);
 
             ShowResultMessage(result, $"Client [{client.AccountNumber}] Updated Successfully.");
 
             // Print Updated Client Card
-            if(result == clsBankService.enClientOperationResult.eSuccess)
+            if(result == enClientOperationResult.eSuccess)
             {
                clsClient? UpdatedClient = _bank.FindClient(newInfo.AccountNumber);
                if(UpdatedClient != null)   

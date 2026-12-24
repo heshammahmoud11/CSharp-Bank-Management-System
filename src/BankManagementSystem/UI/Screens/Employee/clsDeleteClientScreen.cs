@@ -1,7 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
-
+using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.UI.Screens.Employee{
     public class clsDeleteClientScreen  : clsScreen
@@ -34,7 +34,7 @@ namespace BankManagementSystem.UI.Screens.Employee{
                 return;
             }
 
-            clsBankService.enClientOperationResult result = _bank.DeleteClient(client.AccountNumber);
+            enClientOperationResult result = _bank.DeleteClient(client.AccountNumber);
             ShowResultMessage(result, $"Client with Account Number [{client.AccountNumber}] Deleted Successfully.");
             Pause();
         }

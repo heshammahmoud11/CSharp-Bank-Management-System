@@ -1,8 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
-
-
+using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.UI
 {
@@ -77,36 +76,36 @@ namespace BankManagementSystem.UI
             return client;
         }
 
-        protected static void ShowResultMessage(clsBankService.enClientOperationResult result, string successMessage)
+        protected static void ShowResultMessage(enClientOperationResult result, string successMessage)
         {
             switch(result)
             {
-                case clsBankService.enClientOperationResult.eInvalidData :
+                case enClientOperationResult.eInvalidData :
                 {
                     Console.WriteLine("Invalid data: fields can't be empty or contain \"#//#\".");
                     break; 
                 }
-                case clsBankService.enClientOperationResult.eInsufficientBalance :
+                case enClientOperationResult.eInsufficientBalance :
                 {
                     Console.WriteLine("Insufficient balance.");
                     break; 
                 }
-                case clsBankService.enClientOperationResult.eNotFound :
+                case enClientOperationResult.eNotFound :
                 {
                     Console.WriteLine("Accont Number Not found.");
                     break; 
                 }
-                case clsBankService.enClientOperationResult.eAlreadyExists :
+                case enClientOperationResult.eAlreadyExists :
                 {
                     Console.WriteLine($"Account number already exists.");
                     break; 
                 }
-                case clsBankService.enClientOperationResult.eSavedFailed :
+                case enClientOperationResult.eSavedFailed :
                 {
                     Console.WriteLine("Couldn't save the client to the file. Please try again.");
                     break; 
                 }
-                case clsBankService.enClientOperationResult.eSuccess :
+                case enClientOperationResult.eSuccess :
                 {
                     Console.WriteLine(successMessage);
                     break; 

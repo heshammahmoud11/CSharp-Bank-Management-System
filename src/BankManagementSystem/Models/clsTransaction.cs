@@ -1,11 +1,8 @@
 using System;
+using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.Models
 {
-    public enum enTransactionType
-    {
-        eDeposit = 1, eWithdraw = 2
-    }
 
     public class clsTransaction
     {
