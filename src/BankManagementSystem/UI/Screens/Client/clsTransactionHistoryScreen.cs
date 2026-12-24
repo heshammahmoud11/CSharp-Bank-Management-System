@@ -1,6 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
+using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.UI.Screens.Client
 {

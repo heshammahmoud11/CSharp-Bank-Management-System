@@ -1,7 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
-
+using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.UI.Screens.Client
 {
@@ -40,7 +40,7 @@ namespace BankManagementSystem.UI.Screens.Client
             }
             
 
-            clsBankService.enClientOperationResult DepositResult = _bank.PerformDeposit(client.AccountNumber, depositAmount);
+            enClientOperationResult DepositResult = _bank.PerformDeposit(client.AccountNumber, depositAmount);
             ShowResultMessage(DepositResult, $"Deposit Done Successfully.\nThe New Balance : {client.Balance:N2}");
 
             Pause();

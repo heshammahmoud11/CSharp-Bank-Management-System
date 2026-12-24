@@ -1,16 +1,12 @@
 using System;
+using BankManagementSystem.Enums; 
 
 namespace BankManagementSystem.Models
 {    
 
     public class clsClient : clsPerson
     {
-        public enum enOperationResults
-        {
-            Success,
-            InvalidAmount,
-            InsufficientBalance
-        }
+
         public decimal Balance { get; private set; }
         public string AccountNumber{get;}
 

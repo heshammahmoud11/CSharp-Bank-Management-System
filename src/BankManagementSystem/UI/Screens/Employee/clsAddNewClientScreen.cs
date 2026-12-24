@@ -1,6 +1,7 @@
 using System;
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
+using BankManagementSystem.Enums;
 
 
 namespace BankManagementSystem.UI.Screens.Employee
@@ -58,7 +59,7 @@ namespace BankManagementSystem.UI.Screens.Employee
                 return;
             }
 
-            clsBankService.enClientOperationResult SaveClient = _bank.AddNewClient(client);
+            enClientOperationResult SaveClient = _bank.AddNewClient(client);
             ShowResultMessage(SaveClient, $"Client [{client.AccountNumber}] Addedd Successfully");
             Pause();   
         }

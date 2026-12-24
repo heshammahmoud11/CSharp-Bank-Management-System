@@ -1,6 +1,7 @@
 using System; 
 using BankManagementSystem.Services;
 using BankManagementSystem.Models;
+using BankManagementSystem.Enums;
 
 
 namespace BankManagementSystem.UI.Screens.Client
@@ -38,7 +39,7 @@ namespace BankManagementSystem.UI.Screens.Client
                 return;
             }
 
-            clsBankService.enClientOperationResult WithdrawResult = _bank.PeformWithdraw(client.AccountNumber, withdrawAmount);
+            enClientOperationResult WithdrawResult = _bank.PeformWithdraw(client.AccountNumber, withdrawAmount);
 
             ShowResultMessage(WithdrawResult, $"The withdraw Transaction Done Successfully.\nThe New Balance : {client.Balance:N2}");
             Pause();

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
-
 using BankManagementSystem.Models;
+using BankManagementSystem.Enums;
 
 
 namespace BankManagementSystem.Services
@@ -16,12 +16,6 @@ namespace BankManagementSystem.Services
         private readonly List<clsClient> _clients;
         public int SkippedLine{get; private set;}
 
-        public enum enClientOperationResult
-        {
-            eSuccess = 1, eInvalidData = 2,
-            eAlreadyExists = 3, eNotFound = 4, 
-            eSavedFailed = 5, eInsufficientBalance = 6
-        }
 
        // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
         public clsBankService()
@@ -319,12 +313,12 @@ namespace BankManagementSystem.Services
            if(client == null) return enClientOperationResult.eNotFound;
             
 
-           clsClient.enOperationResults result =  client.Deposit(amount);
+           enOperationResults result =  client.Deposit(amount);
 
-           if(result == clsClient.enOperationResults.InsufficientBalance)
+           if(result == enOperationResults.InsufficientBalance)
                 return enClientOperationResult.eInsufficientBalance;
 
-            if(result == clsClient.enOperationResults.InvalidAmount)
+            if(result == enOperationResults.InvalidAmount)
                 return enClientOperationResult.eInvalidData;
 
 
@@ -350,13 +344,13 @@ namespace BankManagementSystem.Services
                 return enClientOperationResult.eNotFound;
             }
 
-            clsClient.enOperationResults withdrawResult = client.Withdraw(amount);
+            enOperationResults withdrawResult = client.Withdraw(amount);
 
-            if(withdrawResult == clsClient.enOperationResults.InsufficientBalance)
+            if(withdrawResult == enOperationResults.InsufficientBalance)
             {
                 return enClientOperationResult.eInsufficientBalance;
             }
-            if(withdrawResult == clsClient.enOperationResults.InvalidAmount)
+            if(withdrawResult == enOperationResults.InvalidAmount)
             {
                 return enClientOperationResult.eInvalidData;
             }
