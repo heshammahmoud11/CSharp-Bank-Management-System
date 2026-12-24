@@ -3,7 +3,7 @@ using BankManagementSystem.Services;
 using BankManagementSystem.Models;
 
 
-namespace BankManagementSystem.Screens
+namespace BankManagementSystem.UI.Screens.Employee
 {
     public class clsAddNewClientScreen : clsScreen
     {

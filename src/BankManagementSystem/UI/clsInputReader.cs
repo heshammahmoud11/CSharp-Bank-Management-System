@@ -1,7 +1,7 @@
 using System;
 
 
-namespace BankManagementSystem.Screens
+namespace BankManagementSystem.UI
 {
     public class clsInputReader
     {

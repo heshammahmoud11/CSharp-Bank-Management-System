@@ -4,8 +4,7 @@ using BankManagementSystem.Models;
 
 
 
-namespace BankManagementSystem.Screens
-{
+namespace BankManagementSystem.UI.Screens.Employee{
     public class clsUpdateClientScreen : clsScreen
     {
         private readonly clsBankService _bank;
