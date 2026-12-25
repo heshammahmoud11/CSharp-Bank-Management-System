@@ -4,6 +4,7 @@ using System.IO;
 using System.Globalization;
 using BankManagementSystem.Models;
 using BankManagementSystem.Enums;
+using BankManagementSystem.Repositories;
 
 
 namespace BankManagementSystem.Services
@@ -13,16 +14,22 @@ namespace BankManagementSystem.Services
 
         private readonly string _TransactionFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Transactions.txt");
 
-
-        private readonly string _clientFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Clients.txt");
         private const string seperator = "#//#";
-        private readonly List<clsClient> _clients;
-        public int SkippedLine{get; private set;}
+
+        private readonly IClientRepository _clients;
 
        // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
-        public clsBankService()
+        public clsBankService(IClientRepository clients)
         {
-            _clients = LoadAllClientsFromFile();
+            _clients = clients;
+        }
+
+        public int SkippedLine
+        {
+            get
+            {
+                return _clients.SkippedLine;
+            }
         }
        // ================== File Operations ==================
 
@@ -67,72 +74,9 @@ namespace BankManagementSystem.Services
         }
 
 
-        private static string ConvertClientObjectToString(clsClient client)
-        {
-            return 
-            string.Join(seperator, 
-                        client.AccountNumber,
-                        client.FirstName,
-                        client.LastName,
-                        client.Email,
-                        client.PhoneNumber,
-                        client.Balance.ToString(CultureInfo.InvariantCulture));
-        }
         // 2- Writing in the File
-        private static clsClient? ConvertLine2ClientObject(string line)
-        {
-            string[] Fields = line.Split(seperator);
 
-            // return an object as a constructor
-            if(Fields.Length != 6)
-            {
-                return null;
-            }
-            if(!decimal.TryParse(Fields[5], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
-            {
-                return null;
-            }
-            return new clsClient
-            (
-                accountNumber: Fields[0],
-                firstName    : Fields[1],
-                lastName     : Fields[2],
-                email        : Fields[3],
-                phoneNumber  : Fields[4],
-                balance      : balance
-            );
-           
-        }
-        private List<clsClient> LoadAllClientsFromFile()
-        {
-            List<clsClient> ClientsData = new List<clsClient>();
-             
-            // check if the file Exist or not
-            if(!File.Exists(_clientFilePath)) return ClientsData;
-            
-            // 'Using' Closes the file automatically
-            using (StreamReader myFile = new StreamReader(_clientFilePath))
-            {
-                string? line;
 
-                while((line = myFile.ReadLine()) != null)
-                {
-                    // skip blank lines
-                    if(string.IsNullOrWhiteSpace(line))
-                       continue;
-
-                    clsClient? convertClient = ConvertLine2ClientObject(line);
-                    if(convertClient == null)
-                    {
-                        SkippedLine++;
-                        continue;
-                    }
-                    ClientsData.Add(convertClient);
-                }
-
-            }
-            return ClientsData;
-        }
         private static string ConvertTransactionObj2String(clsTransaction transaction)
         {
             return string.Join(seperator,
@@ -144,50 +88,6 @@ namespace BankManagementSystem.Services
             );
         }
 
-        private bool SaveClientDataInFile()
-        {
-            try
-            {        
-                using(StreamWriter myFile = new StreamWriter(_clientFilePath, append : false))
-                {
-                    foreach (clsClient c in _clients)
-                    {
-                        myFile.WriteLine(ConvertClientObjectToString(c));
-                    }
-                    return true;
-                }
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return false; 
-            }
-        }
-
-        private bool SaveOneLine2File(clsClient client)
-        {
-            try
-            {          
-                using (StreamWriter myFile = new StreamWriter(_clientFilePath, append: true))
-                {
-                    myFile.WriteLine(ConvertClientObjectToString(client));
-                }
-                return true;
-            }
-            catch (IOException)
-            {
-                return false;
-            }
-            catch(UnauthorizedAccessException)
-            {
-                return false;
-            }
-           
-        }
-    
         // ================ Business Logic Operations =====================
         public bool IsClientExists(string accountNumber)
         {
@@ -199,16 +99,8 @@ namespace BankManagementSystem.Services
          }
         public clsClient? FindClient(string accountNumber)
         {
-           string SearchAccountNumber = accountNumber.Trim();
-
-           foreach(clsClient c in _clients)
-            {
-                if(string.Equals(c.AccountNumber, SearchAccountNumber, StringComparison.OrdinalIgnoreCase))
-                {
-                    return c;
-                }
-            }
-            return null;
+           clsClient? client = _clients.Find(accountNumber);
+            return client;
         }
 
         private static bool IsValidClientData(clsClient client)
@@ -226,7 +118,7 @@ namespace BankManagementSystem.Services
         }
         public IReadOnlyList<clsClient> GetAllClients()
         {
-            return _clients.AsReadOnly();
+            return _clients.GetAll();
         }
         public enClientOperationResult AddNewClient(clsClient client)
         {
@@ -236,12 +128,11 @@ namespace BankManagementSystem.Services
             if(IsClientExists(client.AccountNumber))
                 return enClientOperationResult.eAlreadyExists;
             
-            // Save the client info in the client.txt
-            if(!SaveOneLine2File(client))
-                return enClientOperationResult.eSavedFailed;
             
             // Update the clients List (Ram Memory)
-            _clients.Add(client);
+            if(!_clients.Add(client))
+                return enClientOperationResult.eSavedFailed; 
+            
             return enClientOperationResult.eSuccess;
             
         }
@@ -250,21 +141,10 @@ namespace BankManagementSystem.Services
             clsClient? client = FindClient(accountNumber);
 
             if(client == null)
-            {
                 return enClientOperationResult.eNotFound;
-            }
 
-            // remove Client From Ram First
-            int ClientIndex = _clients.IndexOf(client);
-            _clients.Remove(client); 
-
-            bool Saved = SaveClientDataInFile();
-
-            if(!Saved)
-            {
-                _clients.Insert(ClientIndex, client); // Undo, return 2 same position
+            if(!_clients.Delete(accountNumber))
                 return enClientOperationResult.eSavedFailed;
-            }
             
             // Changes Updated
             return enClientOperationResult.eSuccess;
@@ -290,19 +170,12 @@ namespace BankManagementSystem.Services
             if(!IsValidClientData(FinalClient))
                 return enClientOperationResult.eInvalidData;
 
-            //Update the info in the Ram(clients list)
-            int OldClientIndex = _clients.IndexOf(OldClient);
-            _clients[OldClientIndex] = FinalClient;
-
-            // Update the info in file
-            if(!SaveClientDataInFile())
+            if(!_clients.Update(FinalClient))
             {
-                _clients[OldClientIndex] = OldClient; // Undo
                 return enClientOperationResult.eSavedFailed;
             }
             return enClientOperationResult.eSuccess;
         }
-
 
         public enClientOperationResult PerformDeposit(string accountNumber, decimal amount)
         {
@@ -310,7 +183,6 @@ namespace BankManagementSystem.Services
 
            if(client == null) return enClientOperationResult.eNotFound;
             
-
            enOperationResults result =  client.Deposit(amount);
 
            if(result == enOperationResults.InsufficientBalance)
@@ -320,7 +192,7 @@ namespace BankManagementSystem.Services
                 return enClientOperationResult.eInvalidData;
 
 
-            if(!SaveClientDataInFile())
+            if(!_clients.Update(client))
             {
                 client.Withdraw(amount);
                 return enClientOperationResult.eSavedFailed; 
@@ -354,7 +226,7 @@ namespace BankManagementSystem.Services
             }
 
 
-            if(!SaveClientDataInFile())
+            if(!_clients.Update(client))
             {
                 client.Deposit(amount);
                 return enClientOperationResult.eSavedFailed;
