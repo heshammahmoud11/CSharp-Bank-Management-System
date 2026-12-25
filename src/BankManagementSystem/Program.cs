@@ -3,6 +3,7 @@ using System.IO;
 
 using BankManagementSystem.Services; 
 using BankManagementSystem.UI.Menus; 
+using BankManagementSystem.Repositories;
 
 namespace BankManagementSystem
 {
@@ -10,8 +11,11 @@ namespace BankManagementSystem
     {
         static void Main(string[] args)
         {
-            clsBankService _bank = new clsBankService();
-            clsMainMenu start = new clsMainMenu(_bank);
+            IClientRepository clients = new clsClientRepository();
+            ITransactionRepository transactions = new clsTransactionRepository();
+            var bank = new clsBankService(clients, transactions);
+           
+            clsMainMenu start = new clsMainMenu(bank);
             start.ShowMainMenu();
         }
     }
