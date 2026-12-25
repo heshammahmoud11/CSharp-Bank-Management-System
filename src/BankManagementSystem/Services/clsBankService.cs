@@ -11,81 +11,18 @@ namespace BankManagementSystem.Services
 {
     public class clsBankService
     {
-
-        private readonly string _TransactionFilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Transactions.txt");
-
-        private const string seperator = "#//#";
-
+        // ----- Connect with Repository Layer ------
         private readonly IClientRepository _clients;
-
-       // constructor -> Fils the list(_clients) with clients data stored on disk (file.txt)
-        public clsBankService(IClientRepository clients)
+        private readonly ITransactionRepository _transactions;
+       // Constructor injection -> Relation between Service layer & Repository Layer 
+        public clsBankService(IClientRepository clients, ITransactionRepository transactions)
         {
             _clients = clients;
+            _transactions = transactions;
         }
-
         public int SkippedLine
         {
-            get
-            {
-                return _clients.SkippedLine;
-            }
-        }
-       // ================== File Operations ==================
-
-       // 1- Reading From File
-
-        private static clsTransaction? ConvertStringLine2TransactionObj(string line)
-        {
-            string[] Fields = line.Split(seperator);
-
-            if(Fields.Length != 5)
-            {
-                return null;
-            }
-
-            if(!Enum.TryParse<enTransactionType>(Fields[1], out enTransactionType TransType))
-            {
-                return null;
-            }
-            if(!decimal.TryParse(Fields[2],NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount))
-            {
-                return null;
-            }
-
-            if(!decimal.TryParse(Fields[3],NumberStyles.Number, CultureInfo.InvariantCulture, out decimal balance))
-            {
-                return null;
-            }
-
-            if(!DateTime.TryParse(Fields[4],CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
-            {
-                return null;
-            }
-
-            return new clsTransaction
-            (
-                accountNumber  : Fields[0],
-                transactionType: TransType,
-                amount         : amount,
-                balanceAfter   : balance,
-                dt             : date
-            );
-        }
-
-
-        // 2- Writing in the File
-
-
-        private static string ConvertTransactionObj2String(clsTransaction transaction)
-        {
-            return string.Join(seperator,
-            transaction.AccountNumber,
-            transaction.TransactionType,
-            transaction.Amount.ToString(CultureInfo.InvariantCulture),
-            transaction.BalanceAfter.ToString(CultureInfo.InvariantCulture),
-            transaction.Date.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
-            );
+            get {return _clients.SkippedLine;}
         }
 
         // ================ Business Logic Operations =====================
@@ -109,10 +46,7 @@ namespace BankManagementSystem.Services
                                client.Email, client.PhoneNumber};
             
             foreach(string input in fields)
-            {
                 if(string.IsNullOrWhiteSpace(input)) return false;
-                if(input.Contains(seperator)) return false;
-            }
 
             return client.Balance >= 0;
         }
@@ -200,7 +134,7 @@ namespace BankManagementSystem.Services
 
             // Record Transaction
             clsTransaction trans = new clsTransaction(client.AccountNumber,enTransactionType.eDeposit, amount, client.Balance, DateTime.Now);
-            RecordTransaction(trans);
+            _transactions.Add(trans);
             
             return enClientOperationResult.eSuccess; 
         }
@@ -209,22 +143,16 @@ namespace BankManagementSystem.Services
         {
             clsClient? client = FindClient(accountNumber);
 
-            if(client == null)
-            {
+            if(client == null) 
                 return enClientOperationResult.eNotFound;
-            }
-
+            
             enOperationResults withdrawResult = client.Withdraw(amount);
 
             if(withdrawResult == enOperationResults.InsufficientBalance)
-            {
                 return enClientOperationResult.eInsufficientBalance;
-            }
+            
             if(withdrawResult == enOperationResults.InvalidAmount)
-            {
                 return enClientOperationResult.eInvalidData;
-            }
-
 
             if(!_clients.Update(client))
             {
@@ -233,66 +161,16 @@ namespace BankManagementSystem.Services
             }
 
             // Record Transaction
-            clsTransaction trans = new clsTransaction(client.AccountNumber,enTransactionType.eWithdraw, amount, client.Balance, DateTime.Now);
-            RecordTransaction(trans);
-            
+            clsTransaction trans = new clsTransaction(client.AccountNumber, enTransactionType.eWithdraw, amount, client.Balance, DateTime.Now);
+            _transactions.Add(trans);  
+
             return enClientOperationResult.eSuccess;
         }
 
         // -------- Transaction Logic --------------
-
-        // 1- Record The Transaction Operatoins (write)
-
-        private bool RecordTransaction(clsTransaction transaction)
-        {
-            try
-            {     
-                using(StreamWriter myFile = new StreamWriter(_TransactionFilePath, append: true))
-                {
-                    myFile.WriteLine(ConvertTransactionObj2String(transaction));
-                    return true;
-                }
-            }
-            catch(IOException)
-            {
-                return false;
-            }
-            catch(UnauthorizedAccessException)
-            {
-                return false;
-            }
-        }
-
         public IReadOnlyList<clsTransaction> GetTransactionHistory(string accountNumber)
         {
-            List<clsTransaction> Transactions = new List<clsTransaction>();
-
-            if(!File.Exists(_TransactionFilePath) || string.IsNullOrWhiteSpace(accountNumber))
-                return Transactions;
-            
-            string target = accountNumber.Trim();
-
-            using(StreamReader myFile = new StreamReader(_TransactionFilePath))
-            {
-                string? line; 
-
-                while((line = myFile.ReadLine() ) != null)
-                {
-                    if(string.IsNullOrWhiteSpace(line)) 
-                      continue;
-
-                    clsTransaction? tran  = ConvertStringLine2TransactionObj(line);
-                    if(tran == null)
-                    {
-                        continue;
-                    }
-                    if(string.Equals(tran.AccountNumber, target, StringComparison.OrdinalIgnoreCase))
-                        Transactions.Add(tran);
-                    
-                }
-            }
-
-            return Transactions;
+            return _transactions.GetHistory(accountNumber);
         }
 
 

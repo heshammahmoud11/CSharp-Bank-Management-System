@@ -12,13 +12,11 @@ namespace BankManagementSystem.Repositories
         private const string seperator = "#//#";
         private readonly List<clsClient> _clients;
         public int SkippedLine{get; private set;}
-
-
-    //-------------------------------------------
         public clsClientRepository()
         {
             _clients = LoadAllFromFile();
         }
+    //-------------  Private Helpers  --------------------
         private List<clsClient> LoadAllFromFile()
         {
             List<clsClient> ClientsData = new List<clsClient>();
@@ -130,6 +128,20 @@ namespace BankManagementSystem.Repositories
            
         }
 
+        private bool IsContainSeperator(clsClient client)
+        {
+            string[] fields = 
+                  { client.AccountNumber, 
+                    client.FirstName, 
+                    client.LastName,
+                    client.Email, 
+                    client.PhoneNumber };
+            
+            foreach(string c in fields)
+                if(c.Contains(seperator)) return true;
+            
+            return false;
+        }
         //------ Implement Interface Promises ------
         public IReadOnlyList<clsClient> GetAll()
         {
@@ -137,11 +149,13 @@ namespace BankManagementSystem.Repositories
         }
         public clsClient? Find(string accountNumber)
         {
-           string targetAccountNumber = accountNumber.Trim();
+           string? targetAccountNumber = accountNumber;
 
            if(string.IsNullOrWhiteSpace(targetAccountNumber))
                 return null;
-            
+
+           accountNumber.Trim();
+
            foreach(clsClient c in _clients)
             {
                 if(string.Equals(c.AccountNumber, targetAccountNumber, StringComparison.OrdinalIgnoreCase))
@@ -153,23 +167,24 @@ namespace BankManagementSystem.Repositories
 
         public bool Add(clsClient client)
         {
+
+            if(IsContainSeperator(client)) return false;
+            
             if(!AppendLine(client))
-            {
                 return false;
-            }
+
             _clients.Add(client);
-            return true;
+                return true;
         }
         public bool Update(clsClient newClient)
         {
             clsClient? OldClient = Find(newClient.AccountNumber);
             if(OldClient == null)
-            {
                 return false;
-            }
+
+            if(IsContainSeperator(newClient)) return false;
 
             int OldClientIndex = _clients.IndexOf(OldClient);
-
             _clients[OldClientIndex] = newClient;
             
             if(!SaveAllToFile())

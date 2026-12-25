@@ -12,7 +12,8 @@ namespace BankManagementSystem
         static void Main(string[] args)
         {
             IClientRepository clients = new clsClientRepository();
-            var bank = new clsBankService(clients);
+            ITransactionRepository transactions = new clsTransactionRepository();
+            var bank = new clsBankService(clients, transactions);
            
             clsMainMenu start = new clsMainMenu(bank);
             start.ShowMainMenu();
