@@ -149,12 +149,10 @@ namespace BankManagementSystem.Repositories
         }
         public clsClient? Find(string accountNumber)
         {
-           string? targetAccountNumber = accountNumber;
-
-           if(string.IsNullOrWhiteSpace(targetAccountNumber))
+           if(string.IsNullOrWhiteSpace(accountNumber))
                 return null;
 
-           accountNumber.Trim();
+           string targetAccountNumber = accountNumber.Trim();
 
            foreach(clsClient c in _clients)
             {
