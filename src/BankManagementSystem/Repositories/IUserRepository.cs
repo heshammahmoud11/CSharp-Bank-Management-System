@@ -1,0 +1,9 @@
+using BankManagementSystem.Models;
+
+namespace BankManagementSystem.Repositories
+{
+    public interface IUserRepository
+    {
+        clsUser? Find(string userName);
+    }
+}

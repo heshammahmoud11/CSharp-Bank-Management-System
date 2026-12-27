@@ -4,6 +4,7 @@ using System.IO;
 using BankManagementSystem.Services; 
 using BankManagementSystem.UI.Menus; 
 using BankManagementSystem.Repositories;
+using BankManagementSystem.UI;
 
 namespace BankManagementSystem
 {
@@ -17,6 +18,9 @@ namespace BankManagementSystem
            
             clsMainMenu start = new clsMainMenu(bank);
             start.ShowMainMenu();
+            
+     
+
         }
     }
 }
