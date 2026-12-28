@@ -6,17 +6,17 @@ using BankManagementSystem.UI.Screens.Employee;
 
 namespace BankManagementSystem.UI.Menus
 {
-    public class clsEmployeeScreen : clsScreen
+    public class clsManageClientsMenu : clsScreen
     {
         private readonly clsBankService _bank;
-        public clsEmployeeScreen(clsBankService bank)
+        public clsManageClientsMenu(clsBankService bank)
         {
             _bank = bank;
         }
-        private enum enEmployeeOptions
+        private enum enManageClientMenuOptions
         {
             eListClients = 1, eAddNewClient = 2, eFindClient = 3,
-            eDeleteClient = 4, eUpdateClient = 5,eBack2MainMenu = 0
+            eDeleteClient = 4, eUpdateClient = 5,eBack2EmployeeMenu = 0
         }
 
         private int ReadMenuOption()
@@ -26,7 +26,7 @@ namespace BankManagementSystem.UI.Menus
             {
                 string? option = Console.ReadLine();
 
-                if(int.TryParse(option, out int result) && Enum.IsDefined(typeof(enEmployeeOptions), result))
+                if(int.TryParse(option, out int result) && Enum.IsDefined(typeof(enManageClientMenuOptions), result))
                 {
                     return result;
                 }
@@ -66,36 +66,36 @@ namespace BankManagementSystem.UI.Menus
         }
 
 
-        private bool PerformEmployeeOption(enEmployeeOptions option)
+        private bool PerformEmployeeOption(enManageClientMenuOptions option)
         {
             switch(option)
             {
-                case enEmployeeOptions.eListClients :
+                case enManageClientMenuOptions.eListClients :
                 {
                     ShowListClientsScreen();
                     return true;    
                 }
-                case enEmployeeOptions.eAddNewClient :
+                case enManageClientMenuOptions.eAddNewClient :
                 {
                     ShowAddNewClientScreen();
                     return true;   
                 }
-                case enEmployeeOptions.eFindClient :
+                case enManageClientMenuOptions.eFindClient :
                 {
                     ShowFindClientScreen();
                     return true;
                 }
-                case enEmployeeOptions.eDeleteClient :
+                case enManageClientMenuOptions.eDeleteClient :
                 {
                     ShowDeleteClientScreen();
                     return true;    
                 }
-                case enEmployeeOptions.eUpdateClient :
+                case enManageClientMenuOptions.eUpdateClient :
                 {
                     ShowUpdateClientScreen();
                     return true;   
                 }
-                case enEmployeeOptions.eBack2MainMenu :
+                case enManageClientMenuOptions.eBack2EmployeeMenu :
                 {
                      return false;   
                 }
@@ -104,18 +104,18 @@ namespace BankManagementSystem.UI.Menus
             return true;
         }
 
-        public void ShowEmployeeMenu()
+        public void ShowManageClientsMenu()
         {   
             do
             {   
-                clsScreen.DrawHeader("** Employee Menu **");
+                clsScreen.DrawHeader("** Manage Clients Screen **");
                 Console.WriteLine("[1] List All Clients ");
                 Console.WriteLine("[2] Add New Client ");
                 Console.WriteLine("[3] Find Client ");
                 Console.WriteLine("[4] Delete Client ");
                 Console.WriteLine("[5] Update Client");
-                Console.WriteLine("[0] Back to Main Menu");
-            }while(PerformEmployeeOption((enEmployeeOptions)ReadMenuOption()));  
+                Console.WriteLine("[0] Back to Employee Menu");
+            }while(PerformEmployeeOption((enManageClientMenuOptions)ReadMenuOption()));  
         }
     }
 }

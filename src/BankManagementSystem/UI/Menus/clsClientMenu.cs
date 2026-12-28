@@ -6,10 +6,10 @@ using BankManagementSystem.UI.Screens.Client;
 
 namespace BankManagementSystem.UI.Menus
 {
-    public class clsClientScreen : clsScreen
+    public class clsClientMenu : clsScreen
     {
         private readonly clsBankService _bank;
-        public clsClientScreen (clsBankService bank)
+        public clsClientMenu (clsBankService bank)
         {
             _bank = bank;
         }
@@ -99,16 +99,16 @@ namespace BankManagementSystem.UI.Menus
             return true;
         }
 
-        public void ShowClientScreen()
+        public void ShowClientMenu()
         {
             do
             {
-                clsScreen.DrawHeader("** Client Screen **");
+                DrawHeader("** Client Screen **");
                 Console.WriteLine("[1] Deposit.");
                 Console.WriteLine("[2] Withdraw.");
                 Console.WriteLine("[3] Check Balance.");
                 Console.WriteLine("[4] Transaction History.");
-                Console.WriteLine("[0] Back to Main Menu.");
+                Console.WriteLine("[0] Logout.");
             }
             while(PerformClientScreenOptions((enClientScreenOptions)ReadMenuOption()));
         }
