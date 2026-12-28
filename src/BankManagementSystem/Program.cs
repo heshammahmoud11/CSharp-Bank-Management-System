@@ -14,23 +14,23 @@ namespace BankManagementSystem
     {
         static void Main(string[] args)
         {
-            // IClientRepository clients = new clsClientRepository();
-            // ITransactionRepository transactions = new clsTransactionRepository();
-            // var bank = new clsBankService(clients, transactions);
-            // clsMainMenu start = new clsMainMenu(bank);
-            // start.ShowMainMenu();
 
-            //-------------------
-            // IUserRepository user = new clsUserRepository();
-            // var Auth = new clsAuthService(user);
+            //------------------- 
+            IUserRepository userRepo = new clsUserRepository();
+            var Auth = new clsAuthService(userRepo);
+            clsLoginScreen login = new clsLoginScreen(Auth);
 
-            clsLoginScreen login = new clsLoginScreen(new clsAuthService(new clsUserRepository()));
+            clsUser? user = login.ShowLoginScreen();
 
-            clsUser? test = login.ShowLoginScreen();
+            if(user == null) return;
 
-            if(test == null ) return;
-            Console.WriteLine($"\nWelcome {test.UserName} ( {test.Role} )");
+            IClientRepository client = new clsClientRepository();
+            ITransactionRepository transaction = new clsTransactionRepository();
+            clsBankService bank = new clsBankService(client, transaction);
 
+            clsMenuRouter route = new clsMenuRouter(bank);
+            route.Route(user); 
+            
         }
     }
 }

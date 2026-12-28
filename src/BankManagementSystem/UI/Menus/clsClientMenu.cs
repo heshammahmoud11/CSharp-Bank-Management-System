@@ -103,7 +103,7 @@ namespace BankManagementSystem.UI.Menus
         {
             do
             {
-                DrawHeader("** Client Screen **");
+                DrawHeader("** Client Menu Screen **");
                 Console.WriteLine("[1] Deposit.");
                 Console.WriteLine("[2] Withdraw.");
                 Console.WriteLine("[3] Check Balance.");

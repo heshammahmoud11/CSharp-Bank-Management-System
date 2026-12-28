@@ -22,6 +22,8 @@ namespace BankManagementSystem.UI.Menus
             {
                 case ( Enums.enUserRole.eAdmin) :
                 {
+                    clsAdminMenu adminMenu = new clsAdminMenu(_bank);
+                    adminMenu.ShowAdminMenu();
                     break;
                 }
                 case (Enums.enUserRole.eEmployee) :
@@ -36,7 +38,6 @@ namespace BankManagementSystem.UI.Menus
                     clientMenu.ShowClientMenu();
                     break;
                 }
-            
             }
         }
     }
