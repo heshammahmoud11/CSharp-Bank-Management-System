@@ -7,9 +7,12 @@ namespace BankManagementSystem.UI.Menus
     public class clsEmployeeMenu : clsScreen
     {
         private readonly clsBankService  _bank;
-        public clsEmployeeMenu (clsBankService bank)
+        private readonly bool _OpenFromAdmin;
+ 
+        public clsEmployeeMenu (clsBankService bank,bool OpenFromAdmin = false )
         {
             _bank = bank;
+            _OpenFromAdmin = OpenFromAdmin;
         }
         private enum enEmployeeMenuOptions
         {
@@ -37,19 +40,26 @@ namespace BankManagementSystem.UI.Menus
 
         private void ShowManageClientsScreen()
         {
-            
+            clsManageClientsMenu clients = new clsManageClientsMenu(_bank);
+            clients.ShowManageClientsMenu();
         }
         private void ShowOpenAccountScreen()
         {
             
+            Console.WriteLine("Comming Soon.");
+            Pause();
         }
         private void ShowCloseAccountScreen()
         {
-            
+           
+            Console.WriteLine("Comming Soon.");
+            Pause();
         }
         private void ShowPendingTransfersScreen()
         {
             
+            Console.WriteLine("Comming Soon.");
+            Pause();
         }
 
         private bool PerformEmployeeMenu(enEmployeeMenuOptions option)
@@ -93,11 +103,12 @@ namespace BankManagementSystem.UI.Menus
             do
             {
                 DrawHeader("*** Employee Menu Screen ***");
-                Console.WriteLine("[1] Manage Clients ");
-                Console.WriteLine("[2] Open Account  ");
-                Console.WriteLine("[3] Close Account");
-                Console.WriteLine("[4] Pending Transfers");
-                Console.WriteLine("[0] Logout");
+                Console.WriteLine("\t[1] Manage Clients ");
+                Console.WriteLine("\t[2] Open Account  ");
+                Console.WriteLine("\t[3] Close Account");
+                Console.WriteLine("\t[4] Pending Transfers");
+                Console.WriteLine(_OpenFromAdmin ? "\t[0] Back" : "\t[0] Logout");
+             
             }while(PerformEmployeeMenu((enEmployeeMenuOptions)ReadMenuOption()));
         }
 

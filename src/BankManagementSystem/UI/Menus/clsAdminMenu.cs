@@ -40,14 +40,17 @@ namespace BankManagementSystem.UI.Menus
         private void ShowManageEmployeeMenu()
         {
             Console.WriteLine("Comming Soon");
+            Pause();
+            
         }
         private void ShowUpdateExchangeRate()
         {
             Console.WriteLine("Comming Soon");
+            Pause();
         }
         private void ShowEmployeeMenu()
         {
-            clsEmployeeMenu empScreen = new clsEmployeeMenu(_bank);
+            clsEmployeeMenu empScreen = new clsEmployeeMenu(_bank, true);
             empScreen.ShowEmployeeMenu();
         }
 

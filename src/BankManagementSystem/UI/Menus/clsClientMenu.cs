@@ -104,11 +104,11 @@ namespace BankManagementSystem.UI.Menus
             do
             {
                 DrawHeader("** Client Menu Screen **");
-                Console.WriteLine("[1] Deposit.");
-                Console.WriteLine("[2] Withdraw.");
-                Console.WriteLine("[3] Check Balance.");
-                Console.WriteLine("[4] Transaction History.");
-                Console.WriteLine("[0] Logout.");
+                Console.WriteLine("\t[1] Deposit.");
+                Console.WriteLine("\t[2] Withdraw.");
+                Console.WriteLine("\t[3] Check Balance.");
+                Console.WriteLine("\t[4] Transaction History.");
+                Console.WriteLine("\t[0] Logout.");
             }
             while(PerformClientScreenOptions((enClientScreenOptions)ReadMenuOption()));
         }
