@@ -8,7 +8,6 @@ namespace BankManagementSystem.UI.Menus
 {
     public class clsMenuRouter : clsScreen
     {
-        
         private readonly clsBankService _bank;
         public clsMenuRouter(clsBankService bank)
         {
@@ -34,7 +33,14 @@ namespace BankManagementSystem.UI.Menus
                 }
                 case (Enums.enUserRole.eClient) :
                 {
-                    clsClientMenu clientMenu = new clsClientMenu(_bank);
+                    clsClient? client = _bank.FindClient(user.LinkId);
+                    if(client == null)
+                        {
+                            Console.WriteLine("Your Account Was not Found. Contact the Bank.");
+                            Pause();
+                            return;
+                        }
+                    clsClientMenu clientMenu = new clsClientMenu(_bank, user.LinkId);
                     clientMenu.ShowClientMenu();
                     break;
                 }
