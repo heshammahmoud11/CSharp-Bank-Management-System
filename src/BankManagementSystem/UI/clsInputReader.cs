@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel;
+using System.Text;
 
 
 namespace BankManagementSystem.UI
@@ -45,6 +47,49 @@ namespace BankManagementSystem.UI
                     return balance;
                 }
                 Console.WriteLine("Please, Enter a valid Amount.(0 or more)");
+            }
+        }
+
+        public static string ReadPassword(string question)
+        {
+            while(true)
+            {
+                Console.Write(question);
+                StringBuilder password = new StringBuilder();
+
+                while(true)
+                {
+                    ConsoleKeyInfo passKey = Console.ReadKey(intercept : true);
+
+                    if(passKey.Key == ConsoleKey.Enter)
+                       break;
+                    
+                    if(passKey.Key == ConsoleKey.Backspace)
+                    {
+                        if(password.Length > 0)
+                        {
+                            password.Length--;
+                            Console.Write("\b \b");
+                        }
+                        continue;
+                    }
+
+                    if(char.IsControl(passKey.KeyChar))
+                       continue;
+                    
+                    password.Append(passKey.KeyChar);
+                    Console.Write('*');
+                    
+                }
+
+                Console.WriteLine();
+                if(password.Length == 0)
+                {
+                    Console.WriteLine("This Field Can't be empty. please try again\n");
+                    continue;
+                }
+
+                return password.ToString();
             }
         }
 

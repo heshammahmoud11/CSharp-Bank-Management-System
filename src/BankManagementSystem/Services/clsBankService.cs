@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Globalization;
 using BankManagementSystem.Models;
 using BankManagementSystem.Enums;
 using BankManagementSystem.Repositories;
+ 
 
 
 namespace BankManagementSystem.Services
@@ -14,11 +13,13 @@ namespace BankManagementSystem.Services
         // ----- Connect with Repository Layer ------
         private readonly IClientRepository _clients;
         private readonly ITransactionRepository _transactions;
+        private readonly IUserRepository _users;
        // Constructor injection -> Relation between Service layer & Repository Layer 
-        public clsBankService(IClientRepository clients, ITransactionRepository transactions)
+        public clsBankService(IClientRepository clients, ITransactionRepository transactions, IUserRepository users)
         {
             _clients = clients;
             _transactions = transactions;
+            _users = users;
         }
         public int SkippedLine
         {
@@ -63,9 +64,19 @@ namespace BankManagementSystem.Services
                 return enClientOperationResult.eAlreadyExists;
             
             
-            // Update the clients List (Ram Memory)
+            // Update the clients List in Ram & File
             if(!_clients.Add(client))
+            {            
                 return enClientOperationResult.eSavedFailed; 
+            }
+
+            clsUser newLogin = new clsUser(username : client.AccountNumber, password : "temp123", role : enUserRole.eClient, linkId: client.AccountNumber, permissions : enPermissions.eNone, mustChangePassword: true);
+
+            if(!_users.Add(newLogin))
+            {
+                _clients.Delete(client.AccountNumber);
+                return enClientOperationResult.eSavedFailed;
+            }
             
             return enClientOperationResult.eSuccess;
             

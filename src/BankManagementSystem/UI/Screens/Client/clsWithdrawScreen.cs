@@ -9,9 +9,11 @@ namespace BankManagementSystem.UI.Screens.Client
     public class clsWithdrawScreen : clsScreen
     {
         private readonly clsBankService _bank;
-        public clsWithdrawScreen (clsBankService bank)
+        private readonly string _accountNumber;
+        public clsWithdrawScreen (clsBankService bank, string accountNumber)
         {
             _bank = bank;
+            _accountNumber = accountNumber;
         }
 
 
@@ -19,10 +21,11 @@ namespace BankManagementSystem.UI.Screens.Client
         {
             DrawHeader("*** WithDraw Screen ***");
              
-            clsClient? client = ReadExistingClient(_bank);
+            clsClient? client = _bank.FindClient(_accountNumber);
 
             if(client == null)
             {
+                Console.WriteLine("Account Not Found.");
                 Pause();
                 return;
             }

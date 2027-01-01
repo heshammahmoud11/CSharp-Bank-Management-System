@@ -5,12 +5,14 @@ using BankManagementSystem.Enums;
 
 namespace BankManagementSystem.UI.Screens.Client
 {
-    public class clsTransactionsScreen : clsScreen
+    public class clsTransactionHistoryScreen : clsScreen
     {
         private readonly clsBankService _bank;
-        public clsTransactionsScreen (clsBankService bank)
+        private readonly string _accountNumber;
+        public clsTransactionHistoryScreen (clsBankService bank, string accountNumber)
         {
             _bank = bank;
+            _accountNumber = accountNumber;
         }
 
         private string GetTransactionTypeText(enTransactionType type) 
@@ -43,10 +45,11 @@ namespace BankManagementSystem.UI.Screens.Client
         {
             DrawHeader("*** Transactoins History ***");
 
-            clsClient? client = ReadExistingClient(_bank);
+            clsClient? client = _bank.FindClient(_accountNumber);
 
             if(client == null)
             {
+                Console.WriteLine("Account Not Found.");
                 Pause();
                 return;
             }

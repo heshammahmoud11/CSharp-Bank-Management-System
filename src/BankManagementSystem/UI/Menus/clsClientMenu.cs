@@ -6,17 +6,22 @@ using BankManagementSystem.UI.Screens.Client;
 
 namespace BankManagementSystem.UI.Menus
 {
-    public class clsClientScreen : clsScreen
+    public class clsClientMenu : clsScreen
     {
         private readonly clsBankService _bank;
-        public clsClientScreen (clsBankService bank)
+        private readonly string _accountNumber;
+        public clsClientMenu (clsBankService bank, string accountNumber)
         {
             _bank = bank;
+            _accountNumber = accountNumber;
         }
         private enum enClientScreenOptions
         {
-            eDeposit = 1, eWithdraw = 2, eCheckBalance = 3,
-            eTransactionHistory = 4, eBack2MainMenu = 0
+            eDeposit = 1,
+            eWithdraw = 2, 
+            eCheckBalance = 3,
+            eTransactionHistory = 4, 
+            eLogout = 0
         }
 
         private int ReadMenuOption()
@@ -42,27 +47,27 @@ namespace BankManagementSystem.UI.Menus
         private void ShowDepositScreen()
         {
            // Logic   
-           clsDepositScreen deposit = new clsDepositScreen(_bank);
+           clsDepositScreen deposit = new clsDepositScreen(_bank, _accountNumber);
            deposit.ShowDepositScreen();
         }
         private void ShowWithdrawScreen()
         {
            // Logic   
-           clsWithdrawScreen withdraw = new clsWithdrawScreen(_bank);
+           clsWithdrawScreen withdraw = new clsWithdrawScreen(_bank, _accountNumber);
            withdraw.ShowWithdrawScreen();
             
         }
         private void ShowCheckBalanceScreen()
         {
            // Logic   
-           clsCheckBalanceScreen checkBalance =  new clsCheckBalanceScreen(_bank);
+           clsCheckBalanceScreen checkBalance =  new clsCheckBalanceScreen(_bank, _accountNumber);
            checkBalance.ShowCheckBalanceScreen();
             
         }
         private void ShowTransactionHistoryScreen()
         {
            // Logic   
-           clsTransactionsScreen transaction = new clsTransactionsScreen(_bank);
+           clsTransactionHistoryScreen transaction = new clsTransactionHistoryScreen(_bank, _accountNumber);
            transaction.ShowTransactoinHistoryScreen(); 
             
         }
@@ -91,7 +96,7 @@ namespace BankManagementSystem.UI.Menus
                     ShowTransactionHistoryScreen();
                     return true; 
                 }
-                case enClientScreenOptions.eBack2MainMenu :
+                case enClientScreenOptions.eLogout :
                 {
                     return false;
                 }
@@ -99,16 +104,16 @@ namespace BankManagementSystem.UI.Menus
             return true;
         }
 
-        public void ShowClientScreen()
+        public void ShowClientMenu()
         {
             do
             {
-                clsScreen.DrawHeader("** Client Screen **");
-                Console.WriteLine("[1] Deposit.");
-                Console.WriteLine("[2] Withdraw.");
-                Console.WriteLine("[3] Check Balance.");
-                Console.WriteLine("[4] Transaction History.");
-                Console.WriteLine("[0] Back to Main Menu.");
+                DrawHeader("** Client Menu Screen **");
+                Console.WriteLine("\t[1] Deposit.");
+                Console.WriteLine("\t[2] Withdraw.");
+                Console.WriteLine("\t[3] Check Balance.");
+                Console.WriteLine("\t[4] Transaction History.");
+                Console.WriteLine("\t[0] Logout.");
             }
             while(PerformClientScreenOptions((enClientScreenOptions)ReadMenuOption()));
         }
