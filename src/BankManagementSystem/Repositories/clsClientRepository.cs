@@ -168,9 +168,11 @@ namespace BankManagementSystem.Repositories
 
             if(IsContainSeperator(client)) return false;
             
+            // Save in File
             if(!AppendLine(client))
                 return false;
-
+            
+            // Save in RAM
             _clients.Add(client);
                 return true;
         }

@@ -37,6 +37,7 @@ namespace BankManagementSystem.UI.Screens.Employee
             decimal balance    = clsInputReader.ReadDecimal("Enter The balance: ");
 
             return new clsClient(accountNumber, firstName, lastName, email, phoneNumber, balance);
+        
         }
 
         public void ShowAddNewClientScreen()

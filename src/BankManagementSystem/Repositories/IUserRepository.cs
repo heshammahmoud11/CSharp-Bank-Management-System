@@ -6,6 +6,7 @@ namespace BankManagementSystem.Repositories
     {
         clsUser? Find(string userName);
         bool Update(clsUser user);
+        bool Add(clsUser user);
 
     }
 }

@@ -40,7 +40,7 @@ namespace BankManagementSystem
 
                 IClientRepository client = new clsClientRepository();
                 ITransactionRepository transaction = new clsTransactionRepository();
-                clsBankService bank = new clsBankService(client, transaction);
+                clsBankService bank = new clsBankService(client, transaction, userRepo);
 
                 clsMenuRouter route = new clsMenuRouter(bank);
                 route.Route(user); 

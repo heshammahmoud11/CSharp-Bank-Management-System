@@ -80,6 +80,25 @@ namespace BankManagementSystem.Repositories
             
         }
         
+        private bool AppendLine(clsUser user)
+        {
+            try
+            {
+                using(StreamWriter myFile = new StreamWriter(_userFilePath, append : true))
+                {
+                    myFile.WriteLine(ConvertObj2Line(user));
+                    return true;
+                }
+            }
+            catch(IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
+            }
+        }
 
         private  List<clsUser> LoadDataFromFile()
         {  
@@ -107,7 +126,21 @@ namespace BankManagementSystem.Repositories
 
             return UserInfo;
         }
-      
+        private bool IsContainSeperator(clsUser user)
+        {
+            string[] fields = 
+                  { user.UserName, 
+                    user.Password, 
+                    user.LinkId,
+                    user.Permissions.ToString(), 
+                    user.MustChangePassword.ToString()
+                    };
+            
+            foreach(string c in fields)
+                if(c.Contains(seperator)) return true;
+            
+            return false;
+        }
         //-------- Implement Interface Promises ---------
 
         public clsUser? Find(string userName)
@@ -130,6 +163,8 @@ namespace BankManagementSystem.Repositories
             clsUser? oldUser = Find(newUser.UserName);
             if(oldUser == null) return false;
 
+            if(IsContainSeperator(newUser)) return false;
+
             int OldUserIndex = _userList.IndexOf(oldUser);
 
             _userList[OldUserIndex] = newUser; 
@@ -141,6 +176,22 @@ namespace BankManagementSystem.Repositories
                 return false;
             }
             return true;
+        }
+
+        public bool Add(clsUser user)
+        {
+            if(IsContainSeperator(user)) return false;
+
+            // Save in File
+            if(!AppendLine(user))
+                return false;
+            
+            // Save in RAM
+            _userList.Add(user);
+
+            return true;
+
+            
         }
     }
 }
