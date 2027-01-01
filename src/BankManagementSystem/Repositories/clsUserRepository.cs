@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using BankManagementSystem.Enums;
 using BankManagementSystem.Models;
 
@@ -14,6 +15,7 @@ namespace BankManagementSystem.Repositories
         {
             _userList = LoadDataFromFile();
         }
+
         //-------------  Private Helpers  --------------------
         private static clsUser? ConvertLine2Obj(string line)
         {
@@ -39,6 +41,43 @@ namespace BankManagementSystem.Repositories
               permissions        : userPermission,
               mustChangePassword : mustChangePassword
             );
+        }
+
+        private string ConvertObj2Line(clsUser user)
+        {
+            return
+            string.Join(seperator,
+                    user.UserName,
+                    user.Password,
+                    user.Role,
+                    user.LinkId,
+                    (int)user.Permissions,
+                    user.MustChangePassword);
+                
+        }
+
+        private bool SaveAll2File()
+        {
+            try
+            {
+                using(StreamWriter myFile = new StreamWriter(_userFilePath, append : false))
+                {
+                    foreach(clsUser c in _userList)
+                    {
+                        myFile.WriteLine(ConvertObj2Line(c));
+                    }
+                    return true;
+                }
+            }
+            catch(IOException)
+            {
+                return false;
+            }
+            catch(UnauthorizedAccessException)
+            {
+                return false;
+            }
+            
         }
         
 
@@ -69,7 +108,7 @@ namespace BankManagementSystem.Repositories
             return UserInfo;
         }
       
-        //------ Implement Interface Promises ------
+        //-------- Implement Interface Promises ---------
 
         public clsUser? Find(string userName)
         {
@@ -85,5 +124,23 @@ namespace BankManagementSystem.Repositories
             return null;  
         }
 
+
+        public bool Update(clsUser newUser)
+        {
+            clsUser? oldUser = Find(newUser.UserName);
+            if(oldUser == null) return false;
+
+            int OldUserIndex = _userList.IndexOf(oldUser);
+
+            _userList[OldUserIndex] = newUser; 
+
+            if(!SaveAll2File())
+            {
+                // Undo
+                _userList[OldUserIndex] = oldUser;
+                return false;
+            }
+            return true;
+        }
     }
 }

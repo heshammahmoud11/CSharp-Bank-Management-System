@@ -37,15 +37,17 @@ namespace BankManagementSystem.Models
             if(newPassword.Length < MinPasswordLength)
                 return false;
             
-            if(newPassword == Password)
+            // check if same as old
+            if(newPassword == this.Password)
                 return false;
             
             // Save the New Password
-            Password = newPassword;
+            this.Password = newPassword;
 
             // Must Change = Off
             MustChangePassword = false;
             return true;
+
         }
 
         public bool HasPermission(enPermissions permission)

@@ -5,5 +5,7 @@ namespace BankManagementSystem.Repositories
     public interface IUserRepository
     {
         clsUser? Find(string userName);
+        bool Update(clsUser user);
+
     }
 }
